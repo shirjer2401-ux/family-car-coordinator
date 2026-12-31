@@ -31,3 +31,4 @@ One entry per turn, written while the work happens.
 - The owner wants to keep the car after an appointment. The travel margin after it became the question "When is the car back?".
 - Reviewing the message page showed that wrong details could not be corrected there. It now leads to the filled-in form.
 - After several additions the owner found the appointment form too long. It now shows the essentials, and opens the rest when asked.
+- The owner asked for the conflict warning as a window. It opens on save and offers the two ways out, instead of a disabled button at the bottom of the form.

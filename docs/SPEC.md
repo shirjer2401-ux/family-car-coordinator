@@ -106,6 +106,7 @@ This differs from the approved brief in four places:
     - The appointment belongs to the member. They are notified, and can move or cancel it.
     - The car follows the owner's role. A driver's appointment reserves the car for that driver, and a passenger's appointment creates a pending ride.
     - The person who entered it sees its title, notes and place, and can move or cancel it. They do not see details of appointments the member entered.
+17. **Conflict warning.** While the form is being filled in, one short line says that the car is taken. Pressing save opens a window that says who has the car and when, with two choices: pick another time, or save without the car. The window also opens when the database refuses the reservation, since someone may have taken the car after the form was opened. Nothing is saved until the person chooses.
 
 ## Risks to handle in turn 1
 
