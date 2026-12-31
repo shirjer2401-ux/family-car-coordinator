@@ -64,12 +64,18 @@ This differs from the approved brief in four places:
     - A failed sign-in never says whether the number exists.
     - National ID numbers were rejected because they are sensitive and are not secret.
     - "Remember me on this device" is on by default and keeps the person signed in. When it is off, the session ends with the browser. The app never stores the password. The form is marked so that the browser can offer to save it.
-12. **Forgotten password.** Without email there is no automatic reset. The person who created the household can create a reset link for a member of that household. It works once and expires after 1 hour. Built in turn 3. Until then the project owner resets passwords in Supabase.
+12. **Forgotten password.** Built in turn 3. Until then the project owner resets passwords in Supabase.
+    - The member presses "I forgot my password" and enters their phone number. The answer is the same whether or not the number exists.
+    - The person who created the household gets a notification. Nothing changes until they approve, because anyone who knows a phone number can send a request.
+    - After approval they see a temporary password once and give it to the member. It works once, for 1 hour and at most 5 attempts, and only its hash is stored.
+    - The member uses it to choose their own new password. The person who approved never learns the new password. The old password works until then, so a false request locks nobody out.
+    - A member can have one open request at a time.
+    - If the person who created the household forgets their own password, the project owner resets it in Supabase.
 
 ## Risks to handle in turn 1
 
 - Supabase Auth supports a phone number with a password, but normally confirms the number by SMS. Test first in turn 1 that it works with confirmation off and no SMS provider. If it does not, derive an internal address from the number, which is never shown and never receives mail.
-- Password reset by another person is powerful. It runs on the server, checks that both people are in the same household, and tells the member that it happened.
+- Password reset by another person is powerful. It runs on the server, checks that both people are in the same household, and tells the member that it happened. The person who approves could use the temporary password themselves, and that notification is what reveals it.
 
 ## Risks to handle in turn 2
 

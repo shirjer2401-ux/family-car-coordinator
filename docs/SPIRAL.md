@@ -18,3 +18,4 @@ One entry per turn, written while the work happens.
 - The owner reviewed the sketches and asked to enter a clinic by name instead of a street. The planned list of walkable places became a list of all saved places.
 - The owner asked why joining needs four fields. It became an invitation link and two short steps, and the sketches got the missing sign-in page.
 - The owner pointed out that some family members have no email address. Sign-in changed from email to a phone number and password, without SMS. A username was considered first, but a phone number is easier to remember. This removes automatic password reset, so the household creator can reset a member's password.
+- The owner improved the password reset: the member asks from the sign-in page, and the household creator approves and passes on a temporary password. The approval step was added so that a stranger's request changes nothing.
