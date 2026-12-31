@@ -34,3 +34,4 @@ One entry per turn, written while the work happens.
 - The owner asked for the conflict warning as a window. It opens on save and offers the two ways out, instead of a disabled button at the bottom of the form.
 - The owner asked when the data would be secured. The answer became `docs/SECURITY.md`, where every protection has a turn and a test. Settings also got changing a password, removing a member and deleting an account, for turn 3.
 - The owner removed the short warning line from the form, so the conflict appears only in the window on save.
+- The owner noticed that walking distance differs between family members. A shared mark would have left a parent without a ride, so the mark and the distance became personal. Check 1 in the framing was refined to match.

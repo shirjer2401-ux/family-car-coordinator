@@ -17,9 +17,10 @@ The five checks in `FRAMING.md` come first. If time runs short, polish and optio
 ## Data model
 
 - `households`: id, name, manager_id, home_lat, home_lng
-- `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`)
+- `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`), walk_limit_m (1500 by default)
 - `household_invites`: id, household_id, name, role, code_hash, expires_at, used_at
-- `places`: id, household_id, name, address, lat, lng, walkable
+- `places`: id, household_id, name, address, lat, lng
+- `place_walkers`: place_id, profile_id
 - `appointments`: id, household_id, owner_id, created_by, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
 - `appointment_details`: appointment_id, title, notes
 - `appointment_locations`: appointment_id, location, lat, lng
@@ -31,7 +32,7 @@ This differs from the approved brief in four places:
 - Title, notes and location moved out of `appointments`. Row Level Security filters rows and not columns, so fields with different readers need their own tables.
 - `notifications.message` became `type` and `data`. The text is produced when it is shown, so each recipient reads it in their own language.
 - `household_invites` and `profiles.language` are new.
-- `walkable_places` became `places` with a `walkable` field, so one list holds every place the family returns to, near or far.
+- `walkable_places` became `places`, so one list holds every place the family returns to, near or far. `place_walkers` says who can walk to each one.
 
 ## Rules the database enforces
 
@@ -70,7 +71,7 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
 7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. The one exception is an appointment that someone else entered for them, see decision 16. Drivers also see the location of a passenger's appointment that needs a ride.
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
 9. **Screen size.** Pages are designed for a phone first. On a computer, appointments and the car week use the extra width. The sketches are in `design/`.
-10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests saved places: the two this person used last, up to three suggestions while typing, and a button that opens all saved places in a window over the form, with a search field and a scrolling list. The window opens in the centre of the screen, like every window in the app. The form therefore stays the same size however many places are saved. Choosing a place fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
+10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests saved places: the two this person used last, up to three suggestions while typing, and a button that opens all saved places in a window over the form, with a search field and a scrolling list. The window opens in the centre of the screen, like every window in the app. The form therefore stays the same size however many places are saved. Choosing a place fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list and who marked a place as walking distance, but not who went there or when. Real places are saved only in the app, never in this repository.
 11. **Signing in without email.** Some family members have no email address, so people sign in with a phone number and a password.
     - The number is an identifier only. It is not verified, because that needs paid SMS, so the app never treats it as proof of who someone is. Access to a household comes from the invitation.
     - The number is kept with the sign-in account and is not shown to other members.
@@ -93,7 +94,7 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - "I've returned the car" ends the running reservation now, so the car is free for others. The other drivers are notified, and so is every passenger with a pending ride during the freed time.
     - Only the driver who holds the reservation can extend or end it, and only while it is running.
 14. **Settings.** Opens from the person's name. In turn 1: name, language, inviting the family and signing out. In turn 2: home address and "Our places".
-    - "Our places" lists the saved places. Every member can add, correct or delete one, and mark it as walkable.
+    - "Our places" lists the saved places. Every member can add, correct or delete one. Each member marks walking distance only for themselves, and the list shows the names.
     - An appointment keeps its own copy of the place, so changing or deleting a place does not change existing appointments. `needs_car` is decided when an appointment is saved and is not recalculated.
     - Only the person who created the household can change the home address.
 15. **Appointment from a message.** Built in turn 2.
@@ -119,6 +120,20 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - The sign-in account, profile, appointments and their details are deleted for good. Reservations and rides are treated as in decision 19.
     - A manager first chooses another member to take over. If nobody else is in the household, the household is deleted too.
 21. **Manager.** `households.manager_id` is the person who created the household, until they hand it over. Where this document says "the person who created the household", it means the current manager.
+22. **Walking distance is personal.** Built in turn 2. In settings each member chooses how far they are happy to walk: 500 m, 1 km, 1.5 km (the default) or 2 km. The rules use the owner of the appointment, also when the manager enters it for them. The first rule that fits applies:
+
+    | The place | What happens |
+    |---|---|
+    | the owner marked it as walking distance | no car, without a question |
+    | another member marked it, and the owner did not | the app asks whether it is walking distance for the owner too, however far it is |
+    | within the owner's distance | the app asks whether the car is needed |
+    | farther | the car is needed |
+    | the address was not found | the app asks whether the car is needed |
+
+    - After an answer that no car is needed, the app offers to remember the place as walking distance for the owner. "I need the car" counts for this appointment only.
+    - Distance is a straight line, so the real walk is longer. The minutes shown are an estimate.
+    - "I need the car" can always be changed by hand.
+    - This refines the approved check 1. The approved text had one list for the family and one distance for everyone.
 
 ## Risks to handle in turn 1
 

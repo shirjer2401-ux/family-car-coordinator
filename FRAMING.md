@@ -19,9 +19,9 @@ Each item is done when its checks pass.
 
 ### 1. Appointments and the automatic car check
 - A signed-in user can add an appointment by form, or from free text that an LLM turns into validated JSON.
-- A location that the household saved as walkable gives `needs_car = false`.
-- Any other location up to 1.5 km from home makes the app ask whether the car is needed. After "No", the app offers to save the place as walkable.
-- A location more than 1.5 km from home gives `needs_car = true`.
+- A location that the person saved as walking distance gives `needs_car = false`. If only another member saved it, the app asks.
+- Any other location within the person's walking distance, 1.5 km from home unless they changed it, makes the app ask whether the car is needed. After "No", the app offers to save the place as walking distance for them.
+- A location farther than that gives `needs_car = true`.
 
 ### 2. Car reservations and conflicts
 - The car cannot be reserved for a time that overlaps an existing reservation, and the user sees a conflict warning.
