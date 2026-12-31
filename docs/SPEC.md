@@ -44,7 +44,7 @@ This differs from the approved brief in four places:
 
 ## Decisions
 
-1. **Joining a household.** The first user creates the household and chooses their own role in it. They then create one invitation per person, for a driver or a passenger, and send it as a link. The person gets the role of the invitation. A free choice would bypass the passenger restrictions. An invitation works once and expires after 7 days, because a link can be forwarded. Someone without the link can type its code. Joining takes two short steps: phone number and password, then the name the family sees.
+1. **Joining a household.** The first user creates the household and chooses their own role in it. They then create one invitation per person, for a driver or a passenger, and send it as a link. The person gets the role of the invitation. A free choice would bypass the passenger restrictions. An invitation works once and expires after 7 days, because a link can be forwarded. Someone without the link can type its code. Joining takes one page: the name, already filled in from the invitation, a phone number and a password.
    - Setting up a household: phone number and password, then the household's name, one's own name and role, then the page for inviting the family. Inviting can be skipped and stays available in settings.
    - Only the person who created the household can invite, see waiting invitations and cancel them.
    - An invitation carries the invited person's name, which they can correct when they join.
