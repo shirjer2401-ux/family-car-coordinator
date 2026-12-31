@@ -120,7 +120,7 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - The sign-in account, profile, appointments and their details are deleted for good. Reservations and rides are treated as in decision 19.
     - A manager first chooses another member to take over. If nobody else is in the household, the household is deleted too.
 21. **Manager.** `households.manager_id` is the person who created the household, until they hand it over. Where this document says "the person who created the household", it means the current manager.
-22. **Walking distance is personal.** Built in turn 2. In settings each member chooses how far they are happy to walk: 500 m, 1 km, 1.5 km (the default) or 2 km. The rules use the owner of the appointment, also when the manager enters it for them. The first rule that fits applies:
+22. **Walking distance is personal.** Built in turn 2. In settings each member chooses how long they are happy to walk: up to 10 minutes (500 m), 20 (1 km), 25 (1.5 km, the default) or 35 (2 km). The rules use the owner of the appointment, also when the manager enters it for them. The first rule that fits applies:
 
     | The place | What happens |
     |---|---|
@@ -131,7 +131,8 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     | the address was not found | the app asks whether the car is needed |
 
     - After an answer that no car is needed, the app offers to remember the place as walking distance for the owner. "I need the car" counts for this appointment only.
-    - Distance is a straight line, so the real walk is longer. The minutes shown are an estimate.
+    - The app shows minutes first and the distance in brackets, everywhere, because people judge time better than metres.
+    - Distance is a straight line and the real walk is longer, so minutes = distance x 1.3 / 80 metres a minute, rounded up to 5. It is an estimate and is shown as "about". The rules compare metres, not minutes.
     - "I need the car" can always be changed by hand.
     - This refines the approved check 1. The approved text had one list for the family and one distance for everyone.
 
