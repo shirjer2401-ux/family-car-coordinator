@@ -82,6 +82,10 @@ This differs from the approved brief in four places:
     - The other drivers are notified.
     - "I've returned the car" ends the running reservation now, so the car is free for others. The other drivers are notified, and so is every passenger with a pending ride during the freed time.
     - Only the driver who holds the reservation can extend or end it, and only while it is running.
+14. **Settings.** Opens from the person's name. In turn 1: name, language, inviting the family and signing out. In turn 2: home address and "Our places".
+    - "Our places" lists the saved places. Every member can add, correct or delete one, and mark it as walkable.
+    - An appointment keeps its own copy of the place, so changing or deleting a place does not change existing appointments. `needs_car` is decided when an appointment is saved and is not recalculated.
+    - Only the person who created the household can change the home address.
 
 ## Risks to handle in turn 1
 
