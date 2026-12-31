@@ -10,7 +10,8 @@ The first question in this family is always "is the car free?", so the home page
 
 | Page | Who | Turn |
 |---|---|---|
-| Sign in, create or join a household | everyone | 1 |
+| Sign in with a phone number | everyone | 1 |
+| Join from an invitation link, in two steps | everyone | 1 |
 | Appointments (home) | everyone | 1 |
 | Add or move an appointment, with the conflict warning | everyone | 1 |
 | Saved places in the appointment form | everyone | 2 |

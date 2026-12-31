@@ -16,3 +16,5 @@ One entry per turn, written while the work happens.
 - A second reading of the lecturer's approval showed a gap. He asked to notify "the other family members" of a move or cancellation, and the framing said only "the family members affected". The framing was corrected.
 - Work started later than planned. The repository was opened on 31 December, although the framing and draft specification date from 24 December.
 - The owner reviewed the sketches and asked to enter a clinic by name instead of a street. The planned list of walkable places became a list of all saved places.
+- The owner asked why joining needs four fields. It became an invitation link and two short steps, and the sketches got the missing sign-in page.
+- The owner pointed out that some family members have no email address. Sign-in changed from email to a phone number and password, without SMS. A username was considered first, but a phone number is easier to remember. This removes automatic password reset, so the household creator can reset a member's password.

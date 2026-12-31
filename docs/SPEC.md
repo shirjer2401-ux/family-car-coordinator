@@ -8,7 +8,7 @@ Status: **turn 1 specified, not built**. The project owner decided the open ques
 |---|---|---|---|
 | 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, move and cancel, notifications, first deployment | 6 January 2027 | specified |
 | 2 | Saved places, distance check, free-text extraction | 11 January 2027 | not started |
-| 3 | Race tests on the deployed app, edge cases, security review, interface polish, merge readiness | 17 January 2027 | not started |
+| 3 | Race tests on the deployed app, edge cases, password reset, security review, interface polish, merge readiness | 17 January 2027 | not started |
 
 Submission is due on 18 January 2027. Each turn ends with an entry in `docs/SPIRAL.md`: what was specified, what the checks showed, and what changed in this file as a result.
 
@@ -18,7 +18,7 @@ The five checks in `FRAMING.md` come first. If time runs short, polish and optio
 
 - `households`: id, name, home_lat, home_lng
 - `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`)
-- `household_invites`: id, household_id, role, code
+- `household_invites`: id, household_id, role, code, expires_at, used_at
 - `places`: id, household_id, name, address, lat, lng, walkable
 - `appointments`: id, household_id, owner_id, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
 - `appointment_details`: appointment_id, title, notes
@@ -44,7 +44,7 @@ This differs from the approved brief in four places:
 
 ## Decisions
 
-1. **Joining a household.** The first user creates the household, chooses their own role in it and gets one invite code per role. Everyone who joins later gets the role of the code they used. A free choice would bypass the passenger restrictions.
+1. **Joining a household.** The first user creates the household and chooses their own role in it. They then create one invitation per person, for a driver or a passenger, and send it as a link. The person gets the role of the invitation. A free choice would bypass the passenger restrictions. An invitation works once and expires after 7 days, because a link can be forwarded. Someone without the link can type its code. Joining takes two short steps: phone number and password, then the name the family sees.
 2. **Statuses.** `blocked` is a driver's own use of the car. `claimed` is a passenger's ride that a driver took.
 3. **Pending rides.** A pending ride does not hold the car. The conflict check runs when a driver claims it. If the car is taken by then, the claim is refused with a reason and the ride stays pending.
 4. **Length of a reservation.** For an appointment, the car is held from its start to its end plus a travel margin on each side. The margin is 30 minutes by default and can be edited. A reservation without an appointment uses exactly the times entered.
@@ -57,6 +57,19 @@ This differs from the approved brief in four places:
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
 9. **Screen size.** Pages are designed for a phone first. On a computer, appointments and the car week use the extra width. The sketches are in `design/`.
 10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests the household's saved places, and choosing one fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
+11. **Signing in without email.** Some family members have no email address, so people sign in with a phone number and a password.
+    - The number is an identifier only. It is not verified, because that needs paid SMS, so the app never treats it as proof of who someone is. Access to a household comes from the invitation.
+    - The number is kept with the sign-in account and is not shown to other members.
+    - The same number typed as `050...` or `+972 50...` is one account.
+    - A failed sign-in never says whether the number exists.
+    - National ID numbers were rejected because they are sensitive and are not secret.
+    - "Remember me on this device" is on by default and keeps the person signed in. When it is off, the session ends with the browser. The app never stores the password. The form is marked so that the browser can offer to save it.
+12. **Forgotten password.** Without email there is no automatic reset. The person who created the household can create a reset link for a member of that household. It works once and expires after 1 hour. Built in turn 3. Until then the project owner resets passwords in Supabase.
+
+## Risks to handle in turn 1
+
+- Supabase Auth supports a phone number with a password, but normally confirms the number by SMS. Test first in turn 1 that it works with confirmation off and no SMS provider. If it does not, derive an internal address from the number, which is never shown and never receives mail.
+- Password reset by another person is powerful. It runs on the server, checks that both people are in the same household, and tells the member that it happened.
 
 ## Risks to handle in turn 2
 
@@ -69,6 +82,7 @@ This differs from the approved brief in four places:
 
 ## Ideas, not planned
 
+- Sign-in with Google, for members who have an account.
 - Installing the app from the browser (PWA). Considered in turn 3 only if time allows.
 - Android and iPhone stores, and notifications while the app is closed. After the course.
 - Weekly digest, LLM-phrased notifications, conflict suggestions and schedule questions. Optional in the brief.
