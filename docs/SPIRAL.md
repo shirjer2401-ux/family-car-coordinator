@@ -27,3 +27,6 @@ One entry per turn, written while the work happens.
 - The full list of places first opened inside the form and pushed it down. The owner preferred a window over the form with search, which leaves more room for the list.
 - The owner asked for a page to manage saved places. Adding it showed that settings had no sketch either, so both were added.
 - The owner wanted the app to find the clinic's message among the phone's SMS. A web app cannot read SMS, so the closest safe flow was specified: copy the message and paste it with one button. Asking for the health fund was dropped because it was only needed for filtering messages.
+- The owner wants to enter appointments for family members. This needed `created_by` on appointments and one exception to the privacy rule, so it went into turn 1 before the tables exist.
+- The owner wants to keep the car after an appointment. The travel margin after it became the question "When is the car back?".
+- Reviewing the message page showed that wrong details could not be corrected there. It now leads to the filled-in form.

@@ -20,7 +20,7 @@ The five checks in `FRAMING.md` come first. If time runs short, polish and optio
 - `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`)
 - `household_invites`: id, household_id, name, role, code, expires_at, used_at
 - `places`: id, household_id, name, address, lat, lng, walkable
-- `appointments`: id, household_id, owner_id, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
+- `appointments`: id, household_id, owner_id, created_by, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
 - `appointment_details`: appointment_id, title, notes
 - `appointment_locations`: appointment_id, location, lat, lng
 - `car_reservations`: id, household_id, appointment_id (nullable), driver_id (null while pending), status (`pending`, `claimed`, `blocked`, `cancelled`), start_time, end_time
@@ -51,13 +51,20 @@ This differs from the approved brief in four places:
    - The home address is asked for in turn 2, when the distance check needs it.
 2. **Statuses.** `blocked` is a driver's own use of the car. `claimed` is a passenger's ride that a driver took.
 3. **Pending rides.** A pending ride does not hold the car. The conflict check runs when a driver claims it. If the car is taken by then, the claim is refused with a reason and the ride stays pending.
-4. **Length of a reservation.** For an appointment, the car is held from its start to its end plus a travel margin on each side. The margin is 30 minutes by default and can be edited. A reservation without an appointment uses exactly the times entered.
+4. **Length of a reservation.** For an appointment, the car is held from before its start until the driver brings it back. The travel time before is 30 minutes by default and can be edited. For the return, the driver chooses one of three:
+   - after the appointment, which is its end plus 30 minutes, and is the default
+   - another time, not before the appointment ends
+   - the end of the day, which is midnight in Israel time
+
+   The overlap constraint applies to the whole period, and the form shows how late the car is free. A pending ride in that period gives a warning, as in decision 13. A passenger is not asked about the return. A ride is held from 30 minutes before the appointment to 30 minutes after it.
+
+   A reservation without an appointment uses exactly the times entered.
 5. **Moving an appointment.**
    - A claimed ride returns to `pending` and the drivers are asked again, because the driver agreed to the old time.
    - A driver's own appointment cannot move into a time when the car is taken.
    - A passenger can move into such a time, but sees a warning, since a pending ride does not hold the car.
 6. **Who is told about a move or a cancellation.** Every other member of the household, as the lecturer asked, including when no car was involved. The notification names the owner and the time, never the title.
-7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. Drivers also see the location of a passenger's appointment that needs a ride.
+7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. The one exception is an appointment that someone else entered for them, see decision 16. Drivers also see the location of a passenger's appointment that needs a ride.
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
 9. **Screen size.** Pages are designed for a phone first. On a computer, appointments and the car week use the extra width. The sketches are in `design/`.
 10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests saved places: the two this person used last, up to three suggestions while typing, and a button that opens all saved places in a window over the form, with a search field and a scrolling list. The window rises from the bottom on a phone and opens in the centre on a computer. The form therefore stays the same size however many places are saved. Choosing a place fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
@@ -90,9 +97,15 @@ This differs from the approved brief in four places:
     - The person copies a message on their phone and presses "Paste the message". The text appears in the form, and they check that it is the right one.
     - The clipboard is read only when the button is pressed. If the browser refuses, the person pastes into the field as usual.
     - Nothing goes to the LLM until they press "Fill in from text", and then only the text in the field.
+    - "Correct the details" opens the normal appointment form, already filled in. The field also accepts text that the person types, not only a pasted message.
     - The LLM returns a missing detail as empty and never guesses it. A missing end time is set by the app to 30 minutes after the start and marked as an assumption. Any other missing detail has to be filled in before saving.
     - The app does not read SMS by itself. Browsers do not allow it, and the inbox also holds bank codes and other private messages.
     - The app does not ask for the family's health fund. The person picks the message, so there is nothing to filter, and it is personal information the app does not need.
+16. **Entering an appointment for someone else.** Built in turn 1, because it changes the tables and policies.
+    - Only the person who created the household can do it, for any member. They see "Who is it for?" in the form and when adding from a message, and others do not. The database checks this too.
+    - The appointment belongs to the member. They are notified, and can move or cancel it.
+    - The car follows the owner's role. A driver's appointment reserves the car for that driver, and a passenger's appointment creates a pending ride.
+    - The person who entered it sees its title, notes and place, and can move or cancel it. They do not see details of appointments the member entered.
 
 ## Risks to handle in turn 1
 
