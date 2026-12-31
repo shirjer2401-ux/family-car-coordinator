@@ -38,3 +38,5 @@ One entry per turn, written while the work happens.
 - The owner said that distances in metres mean little to some family members. The app now shows walking minutes first.
 - The owner asked for a driving car as the app's waiting animation.
 - The owner asked how a ride request appears and how the other driver learns that it was taken. The sketches showed only the notifications page, so the strip, the unread number and both drivers' views were added.
+- Following a claim from start to end showed that a driver could not give a ride back. That was added to turn 1, with the passenger's view of each change.
+- The passenger's page listed times without days. The sketch now groups them by day.

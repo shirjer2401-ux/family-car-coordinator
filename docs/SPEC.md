@@ -6,7 +6,7 @@ Status: **turn 1 specified, not built**. The project owner decided the open ques
 
 | Turn | Scope | Target | Status |
 |---|---|---|---|
-| 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, move and cancel, notifications, first deployment | 6 January 2027 | specified |
+| 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, giving up a ride, move and cancel, notifications, first deployment | 6 January 2027 | specified |
 | 2 | Saved places, distance check, free-text extraction | 11 January 2027 | not started |
 | 3 | Race tests on the deployed app, edge cases, extending and returning, password reset and change, removing members, deleting an account, security review, interface polish, merge readiness | 17 January 2027 | not started |
 
@@ -142,6 +142,12 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - If the other driver presses before the change arrives, the database refuses and the app says who already took the ride.
     - After the connection drops, or when the app is opened again, missed notifications and the current state are loaded. A notification is stored in the database first, so none is lost.
     - Nothing appears while the app is closed. That stays out of scope.
+24. **Giving up a claimed ride.** Built in turn 1.
+    - The driver who claimed a ride can press "I can't drive" until the ride's time ends, and confirms it.
+    - In one transaction the ride goes from `claimed` to `pending`, `driver_id` is cleared and the car is free again. Only the driver who holds the ride can do this.
+    - The passenger and the other drivers are notified at once, and the other drivers get a new request with "I'll take it".
+    - The driver who gave it up can claim it again from the notifications.
+25. **What the passenger sees.** When a driver claims the ride, the passenger gets a strip and a notification with the driver's name, and "waiting for a driver" on the appointment changes to the driver's name. While nobody has claimed it, the appointment keeps saying that it waits for a driver. The app never shows a ride as covered before the database has confirmed it.
 
 ## Risks to handle in turn 1
 
@@ -159,6 +165,7 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
 
 ## Ideas, not planned
 
+- A reminder to the drivers when a ride still has no driver the day before. Needs a scheduled job.
 - "Send on WhatsApp" for a passenger with a pending ride. It opens WhatsApp with a ready message and a link to the app, and the person chooses whom to send it to. It uses no paid service and the app sends nothing by itself. It helps while the app has no notifications when closed.
 - Sign-in with Google, for members who have an account.
 - Installing the app from the browser (PWA). Considered in turn 3 only if time allows.
