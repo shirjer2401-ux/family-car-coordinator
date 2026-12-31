@@ -8,7 +8,7 @@ Status: **turn 1 specified, not built**. The project owner decided the open ques
 |---|---|---|---|
 | 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, move and cancel, notifications, first deployment | 6 January 2027 | specified |
 | 2 | Saved places, distance check, free-text extraction | 11 January 2027 | not started |
-| 3 | Race tests on the deployed app, edge cases, extending a reservation, password reset, security review, interface polish, merge readiness | 17 January 2027 | not started |
+| 3 | Race tests on the deployed app, edge cases, extending and returning, password reset, security review, interface polish, merge readiness | 17 January 2027 | not started |
 
 Submission is due on 18 January 2027. Each turn ends with an entry in `docs/SPIRAL.md`: what was specified, what the checks showed, and what changed in this file as a result.
 
@@ -60,7 +60,7 @@ This differs from the approved brief in four places:
 7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. Drivers also see the location of a passenger's appointment that needs a ride.
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
 9. **Screen size.** Pages are designed for a phone first. On a computer, appointments and the car week use the extra width. The sketches are in `design/`.
-10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests the household's saved places, and choosing one fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
+10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests saved places: the two this person used last, a list that narrows while typing, and a button for the full list, which scrolls. The form therefore stays the same size however many places are saved. Choosing a place fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
 11. **Signing in without email.** Some family members have no email address, so people sign in with a phone number and a password.
     - The number is an identifier only. It is not verified, because that needs paid SMS, so the app never treats it as proof of who someone is. Access to a household comes from the invitation.
     - The number is kept with the sign-in account and is not shown to other members.
@@ -75,12 +75,13 @@ This differs from the approved brief in four places:
     - The member uses it to choose their own new password. The person who approved never learns the new password. The old password works until then, so a false request locks nobody out.
     - A member can have one open request at a time.
     - If the person who created the household forgets their own password, the project owner resets it in Supabase.
-13. **Extending the time with the car.** Built in turn 3. A driver whose reservation is running can move its end later from the home page.
+13. **Extending the time with the car, or returning it early.** Built in turn 3. A driver whose reservation is running can move its end later from the home page.
     - The overlap constraint applies, so it can run at most until the next `blocked` or `claimed` reservation. The app shows that limit.
     - A pending ride does not block the extension, as in decision 3, but the driver sees a warning before confirming.
     - Only the reservation changes. The time of the appointment stays as it was.
     - The other drivers are notified.
-    - Only the driver who holds the reservation can extend it, and only before it ends.
+    - "I've returned the car" ends the running reservation now, so the car is free for others. The other drivers are notified, and so is every passenger with a pending ride during the freed time.
+    - Only the driver who holds the reservation can extend or end it, and only while it is running.
 
 ## Risks to handle in turn 1
 
