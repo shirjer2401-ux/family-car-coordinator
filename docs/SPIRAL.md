@@ -36,3 +36,4 @@ One entry per turn, written while the work happens.
 - The owner removed the short warning line from the form, so the conflict appears only in the window on save.
 - The owner noticed that walking distance differs between family members. A shared mark would have left a parent without a ride, so the mark and the distance became personal. Check 1 in the framing was refined to match.
 - The owner said that distances in metres mean little to some family members. The app now shows walking minutes first.
+- The owner asked for a driving car as the app's waiting animation.

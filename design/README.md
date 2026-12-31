@@ -19,6 +19,7 @@ The first question in this family is always "is the car free?", so the home page
 | Saved places in the appointment form | everyone | 2 |
 | Settings | everyone; only the household's creator can invite | 1 |
 | Our places | everyone | 2 |
+| Loading and saving, with the driving car | everyone | 1 |
 | Car day | everyone; only drivers can reserve | 1 |
 | Notifications, with "I'll take it" | everyone; only drivers can claim | 1 |
 | My rides | passenger | 1 |
@@ -57,6 +58,18 @@ It is one app that rearranges itself. From 1000 px wide:
 | Waiting | `#b4481e` | a ride without a driver, a conflict |
 
 A state is never shown by colour alone. It always has words too.
+
+## The driving car
+
+The owner's wish: waiting looks like a car on its way. A small yellow car drives while the app opens, while a page loads and while something is saved.
+
+- It is the only waiting animation in the app. There are no spinners.
+- It appears only when waiting takes longer than 0.3 seconds, and the app never waits longer just to show it.
+- While saving, it takes the place of the button, so nobody saves twice.
+- It drives in the reading direction: to the left in Hebrew, to the right in English.
+- There is always text beside it, such as "Saving…", and screen readers get that text.
+- When a phone is set to reduce motion, the car stands still.
+- It is drawn in the code as SVG, with no image file and no added library.
 
 ## Rules
 
