@@ -8,7 +8,7 @@ Status: **turn 1 specified, not built**. The project owner decided the open ques
 |---|---|---|---|
 | 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, move and cancel, notifications, first deployment | 6 January 2027 | specified |
 | 2 | Saved places, distance check, free-text extraction | 11 January 2027 | not started |
-| 3 | Race tests on the deployed app, edge cases, password reset, security review, interface polish, merge readiness | 17 January 2027 | not started |
+| 3 | Race tests on the deployed app, edge cases, extending a reservation, password reset, security review, interface polish, merge readiness | 17 January 2027 | not started |
 
 Submission is due on 18 January 2027. Each turn ends with an entry in `docs/SPIRAL.md`: what was specified, what the checks showed, and what changed in this file as a result.
 
@@ -75,6 +75,12 @@ This differs from the approved brief in four places:
     - The member uses it to choose their own new password. The person who approved never learns the new password. The old password works until then, so a false request locks nobody out.
     - A member can have one open request at a time.
     - If the person who created the household forgets their own password, the project owner resets it in Supabase.
+13. **Extending the time with the car.** Built in turn 3. A driver whose reservation is running can move its end later from the home page.
+    - The overlap constraint applies, so it can run at most until the next `blocked` or `claimed` reservation. The app shows that limit.
+    - A pending ride does not block the extension, as in decision 3, but the driver sees a warning before confirming.
+    - Only the reservation changes. The time of the appointment stays as it was.
+    - The other drivers are notified.
+    - Only the driver who holds the reservation can extend it, and only before it ends.
 
 ## Risks to handle in turn 1
 

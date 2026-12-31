@@ -20,6 +20,7 @@ The first question in this family is always "is the car free?", so the home page
 | Car day | everyone; only drivers can reserve | 1 |
 | Notifications, with "I'll take it" | everyone; only drivers can claim | 1 |
 | My rides | passenger | 1 |
+| The car is with you, with extending | drivers | 3 |
 | Add from text, and the "close to home" question | everyone | 2 |
 
 Navigation: Appointments, Car, Notifications. Settings, with the language, opens from the header.

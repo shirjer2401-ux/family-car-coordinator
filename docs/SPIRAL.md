@@ -21,3 +21,4 @@ One entry per turn, written while the work happens.
 - The owner improved the password reset: the member asks from the sign-in page, and the household creator approves and passes on a temporary password. The approval step was added so that a stranger's request changes nothing.
 - The owner asked what comes after setting up a household. The sketches had no answer. They now show setup, invitations and the empty home page, and `households` got the missing `created_by`.
 - The two joining steps became one page again. The invitation now fills in the name, so the owner saw that a page with one field was no longer needed.
+- The owner asked for a way to keep the car longer when nobody needs it next. It is specified as extending a running reservation, and it goes to turn 3 because it is not one of the five approved checks.
