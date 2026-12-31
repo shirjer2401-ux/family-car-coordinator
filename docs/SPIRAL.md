@@ -33,3 +33,4 @@ One entry per turn, written while the work happens.
 - After several additions the owner found the appointment form too long. It now shows the essentials, and opens the rest when asked.
 - The owner asked for the conflict warning as a window. It opens on save and offers the two ways out, instead of a disabled button at the bottom of the form.
 - The owner asked when the data would be secured. The answer became `docs/SECURITY.md`, where every protection has a turn and a test. Settings also got changing a password, removing a member and deleting an account, for turn 3.
+- The owner removed the short warning line from the form, so the conflict appears only in the window on save.
