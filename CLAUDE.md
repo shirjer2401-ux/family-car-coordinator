@@ -28,6 +28,7 @@ No application code yet. Turn 1 is specified in `docs/SPEC.md`, and the page ske
 ## Limits
 
 - Permissions, conflicts and claims are enforced in the database. Interface checks are only for convenience.
+- Follow `docs/SECURITY.md`. A protection counts only when its test exists.
 - Database changes go through migration files.
 - Never commit keys, `.env` files, real names, real addresses or real appointments. This repository is public.
 - Ask before adding a dependency, changing a security policy or deploying.

@@ -65,7 +65,7 @@ A state is never shown by colour alone. It always has words too.
 - Phone first, 360 px wide and up, with two pages widened for a computer. Touch targets are at least 44 px high.
 - Layout uses logical CSS properties (`inline-start`, not `left`), so Hebrew and English share one stylesheet.
 - Times stay left to right in both languages.
-- Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת".
+- Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת". The app does not know anyone's gender, so sentences about a named person must be neutral too: "בקשת הסעה: מרים" and not "מרים צריכה הסעה". Some sketches still break this rule, and the translation files must not.
 - Font: Heebo, with system fonts as a fallback.
 - Another member's appointment shows the owner and time only, never the title.
 - "Who is it for?" appears only for the person who created the household.

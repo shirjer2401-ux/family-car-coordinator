@@ -57,6 +57,7 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
 .sheet.auto{height:auto}.menu{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.menu button{display:block;width:100%;min-height:60px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:8px 14px}.menu button:last-child{border-bottom:0}.menu b,.menu span{display:block}.card.row{align-items:center}
 .stack[hidden]{display:none}
 .sum{align-items:center;margin-top:-10px}
+.btn.danger{background:var(--wait);border-color:var(--wait);color:#fff}
 .link{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;justify-self:start;padding:0;font-weight:600}
 .alert{border:1.5px solid var(--wait);border-radius:10px;padding:12px 14px;background:#fff6f1}
 .road{position:relative;height:430px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -139,7 +140,7 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
 <figure><figcaption><b data-t="h2"></b><span data-t="h2n"></span></figcaption><div class="phone">
   <div class="bar"><h2 data-t="inviteT"></h2><button class="me" data-t="later"></button></div>
   <div class="body">
-    <div class="card"><div class="row"><h3 data-t="yoav"></h3><span class="ok" data-t="joined"></span></div><p class="muted" data-t="tagD"></p></div>
+    <div class="card"><div class="row"><h3 data-t="yoav"></h3><span class="ok" data-t="joined"></span></div><div class="row"><p class="muted" data-t="tagD"></p><button class="link" data-open="rmS" data-t="remove"></button></div></div>
     <div class="card"><div class="row"><h3 data-t="miriam"></h3><span class="wait" data-t="notYet"></span></div><p class="muted" data-t="tagP"></p><div class="two" style="margin-top:12px"><button class="btn" data-t="share"></button><button class="btn" data-t="revoke"></button></div></div>
     <p class="day" data-t="another"></p>
     <label><span data-t="name"></span><input></label>
@@ -149,7 +150,11 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
     </fieldset>
     <button class="btn main" data-t="makeLink"></button>
     <p class="muted" data-t="linkNote"></p>
-  </div></div></figure>
+  </div><div class="shade" id="rmS" hidden><div class="sheet auto" role="dialog" aria-modal="true" aria-labelledby="rmST">
+    <div class="row head"><h3 id="rmST" data-t="rmT"></h3><button class="link" data-close data-t="shut"></button></div>
+    <p data-t="rmNote"></p>
+    <button class="btn danger" data-close data-t="rmYes"></button>
+  </div></div></div></figure>
 
 <figure><figcaption><b data-t="h3"></b><span data-t="h3n"></span></figcaption><div class="phone">
   <div class="bar"><h2 data-t="appts"></h2><button class="me" data-t="dana"></button></div>
@@ -282,9 +287,23 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
     <label><span data-t="yourName"></span><input data-v="dana"></label>
     <div><p class="muted" data-t="langT"></p><div class="lang" style="margin-top:4px;width:max-content"><button data-lang="he">עברית</button><button data-lang="en">English</button></div></div>
     <p class="day" data-t="household"></p>
-    <div class="menu"><button><b data-t="ourPlaces"></b><span class="muted" data-t="ourPlacesN"></span></button><button><b data-t="homeAddr"></b><span class="muted" data-t="homeAddrN"></span></button><button><b data-t="inviteT"></b><span class="muted" data-t="inviteN"></span></button></div>
-    <button class="btn" data-t="signout"></button>
-  </div></div></figure>
+    <div class="menu"><button><b data-t="ourPlaces"></b><span class="muted" data-t="ourPlacesN"></span></button><button><b data-t="homeAddr"></b><span class="muted" data-t="homeAddrN"></span></button><button><b data-t="family"></b><span class="muted" data-t="familyN"></span></button></div>
+    <p class="day" data-t="account"></p>
+    <div class="menu"><button data-open="pwS"><b data-t="chPass"></b></button><button><b data-t="signout"></b></button><button data-open="delS"><b class="wait" data-t="delAcc"></b></button></div>
+  </div><div class="shade" id="pwS" hidden><div class="sheet auto" role="dialog" aria-modal="true" aria-labelledby="pwST">
+    <div class="row head"><h3 id="pwST" data-t="chPass"></h3><button class="link" data-close data-t="shut"></button></div>
+    <label><span data-t="curPass"></span><input class="ltr" type="password"></label>
+    <label><span data-t="newPass"></span><input class="ltr" type="password"></label>
+    <p class="muted" data-t="pwNote"></p>
+    <button class="btn main" data-close data-t="savePass"></button>
+  </div></div>
+  <div class="shade" id="delS" hidden><div class="sheet auto" role="dialog" aria-modal="true" aria-labelledby="delST">
+    <div class="row head"><h3 id="delST" data-t="delAcc"></h3><button class="link" data-close data-t="shut"></button></div>
+    <p data-t="delAccNote"></p>
+    <div><p class="muted" data-t="takeover"></p><div class="chips" id="heir"><button aria-pressed="true" data-t="yoav"></button><button aria-pressed="false" data-t="miriam"></button></div></div>
+    <label><span data-t="curPass"></span><input class="ltr" type="password"></label>
+    <button class="btn danger" data-close data-t="delYes"></button>
+  </div></div></div></figure>
 
 <figure><figcaption><b data-t="g2"></b><span data-t="g2n"></span></figcaption><div class="phone">
   <div class="bar"><h2 data-t="ourPlaces"></h2><button class="me" data-t="back"></button></div>
@@ -347,9 +366,9 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
 </section>
 <script>
 const T={
-he:{g1:"13. הגדרות",g1n:"נפתח בלחיצה על השם שלך. סבב 1, והמקומות בסבב 2",g2:"14. המקומות שלנו",g2n:"אפשר ללחוץ על עריכה. סבב 2",settings:"הגדרות",back:"חזרה",langT:"שפה",household:"משק הבית",ourPlaces:"המקומות שלנו",ourPlacesN:"8 מקומות שמורים",homeAddr:"כתובת הבית",homeAddrN:"לבדיקה אם המקום קרוב",inviteN:"רק מי שפתח את משק הבית",signout:"יציאה מהחשבון",edit:"עריכה",walkTag:"במרחק הליכה",addPlace:"הוספת מקום",placesNote:"כל המשפחה רואה את המקומות ויכולה לעדכן אותם.",addr:"כתובת",walkQ:"הולכים לשם ברגל, בלי רכב",savePlace:"שמירה",delPlace:"מחיקת המקום",delNote:"תורים קיימים לא ישתנו.",edPlace:"עריכת מקום",
+he:{g1:"13. הגדרות",g1n:"נפתח בלחיצה על השם שלך. סבב 1, והמקומות בסבב 2",g2:"14. המקומות שלנו",g2n:"אפשר ללחוץ על עריכה. סבב 2",settings:"הגדרות",back:"חזרה",remove:"הסרה",rmT:"הסרת יואב",rmNote:"הגישה של יואב תיפסק מיד. התורים יימחקו, הזמנות הרכב ישתחררו, וההסעות יחזרו להמתין לנהג.",rmYes:"הסרה ממשק הבית",family:"בני המשפחה",familyN:"הזמנה והסרה, רק מי שפתח את משק הבית",account:"החשבון שלך",chPass:"שינוי סיסמה",curPass:"הסיסמה הנוכחית",newPass:"סיסמה חדשה",pwNote:"לפחות 8 תווים. מכשירים אחרים יתנתקו.",savePass:"שמירת הסיסמה",delAcc:"מחיקת החשבון",delAccNote:"כל התורים והפרטים שלך יימחקו. אי אפשר לבטל את זה.",takeover:"מי ינהל את משק הבית במקומך?",delYes:"מחיקה לתמיד",langT:"שפה",household:"משק הבית",ourPlaces:"המקומות שלנו",ourPlacesN:"8 מקומות שמורים",homeAddr:"כתובת הבית",homeAddrN:"לבדיקה אם המקום קרוב",signout:"יציאה מהחשבון",edit:"עריכה",walkTag:"במרחק הליכה",addPlace:"הוספת מקום",placesNote:"כל המשפחה רואה את המקומות ויכולה לעדכן אותם.",addr:"כתובת",walkQ:"הולכים לשם ברגל, בלי רכב",savePlace:"שמירה",delPlace:"מחיקת המקום",delNote:"תורים קיימים לא ישתנו.",edPlace:"עריכת מקום",
 x1:"7. הרכב אצלך: הארכה והחזרה",x1n:"נהגת. הכפתורים עובדים. סבב 3",withYou:"הרכב אצלך",needMore:"צריך עוד זמן?",extNext:"מרים מחכה להסעה, החל בשעה",extWarn:"זה חופף לבקשה של מרים, שעדיין אין לה נהג.",ret:"החזרתי את הרכב",retOk:"תודה. יואב ומרים קיבלו הודעה.",extYes:"להאריך בכל זאת",extOk:"הוארך. יואב קיבל הודעה.",
-h1:"3. פתיחת משק בית",h1n:"רק מי שפותח את משק הבית, אחרי טלפון וסיסמה",h2:"4. הזמנת המשפחה",h2n:"רק מי שפתח את משק הבית, עבור כל המשפחה",h3:"5. מסך הבית בפעם הראשונה",h3n:"לפני שנוסף תור",newHouse:"משק בית חדש",houseName:"שם משק הבית",houseEx:"המשפחה לדוגמה",yourName:"השם שלך",youDriveQ:"נוהגים ברכב המשפחתי?",roleD:"כן, אפשר לבקש ממני הסעות",roleP:"לא, אצטרך הסעות",openHouse:"פתיחת משק הבית",inviteT:"הזמנת המשפחה",later:"אחר כך",joined:"במשפחה",notYet:"ההזמנה ממתינה",tagD:"עם נהיגה",tagP:"בלי נהיגה, עם בקשות הסעה",share:"שליחת הקישור",revoke:"ביטול ההזמנה",another:"הזמנה נוספת",roleQ:"תפקיד",makeLink:"יצירת קישור",linkNote:"כל קישור מתאים לאדם אחד ותקף ל-7 ימים.",freeDay:"כל היום",noAppts:"עוד אין תורים",noApptsNote:"התורים של כל המשפחה יופיעו כאן.",
+h1:"3. פתיחת משק בית",h1n:"רק מי שפותח את משק הבית, אחרי טלפון וסיסמה",h2:"4. הזמנת המשפחה",h2n:"רק מי שפתח את משק הבית, עבור כל המשפחה",h3:"5. מסך הבית בפעם הראשונה",h3n:"לפני שנוסף תור",newHouse:"משק בית חדש",houseName:"שם משק הבית",houseEx:"המשפחה לדוגמה",yourName:"השם שלך",youDriveQ:"נוהגים ברכב המשפחתי?",roleD:"כן, אפשר לבקש ממני הסעות",roleP:"לא, אצטרך הסעות",openHouse:"פתיחת משק הבית",inviteT:"הזמנת המשפחה",later:"אחר כך",joined:"במשפחה",notYet:"ההזמנה ממתינה",tagD:"עם נהיגה",tagP:"בלי נהיגה, עם בקשות הסעה",share:"קישור חדש",revoke:"ביטול ההזמנה",another:"הזמנה נוספת",roleQ:"תפקיד",makeLink:"יצירת קישור",linkNote:"כל קישור מתאים לאדם אחד ותקף ל-7 ימים.",freeDay:"כל היום",noAppts:"עוד אין תורים",noApptsNote:"התורים של כל המשפחה יופיעו כאן.",
 deskHead:"במחשב",d1:"15. תורים, במחשב",d1n:"נהגת. הרכב וההתראות ליד התורים",d2:"16. הרכב השבוע, במחשב",d2n:"הזמנות מלאות, ובקו מקווקו בקשות בלי נהג",appName:"תורים ורכב משפחתי",takenD:"ההסעה עליך. מרים ויואב קיבלו הודעה.",carYoav:"הרכב אצל יואב",carWeek:"הרכב השבוע",prev:"השבוע הקודם",next:"השבוע הבא",sun:"ראשון",monToday:"שני, היום",tue:"שלישי",wed:"רביעי",thu:"חמישי",fri:"שישי",sat:"שבת",danaMiriam:"דנה מסיעה את מרים",weekNote:"השעות כוללות את זמן הנסיעה.",
 top:"סקיצות: תורים ורכב משפחתי",topNote:"האנשים והתורים מומצאים. הטקסט שמעל כל מסך הוא הערה, ולא חלק מהאפליקציה.",
 s1:"1. כניסה",s1n:"למי שכבר רשום",s2:"2. הצטרפות מקישור",s2n:"ממלאים: מי שהוזמנו, כל אחד לעצמו",c2:"6. התורים, מסך הבית",c2n:"נהגת. תורים של אחרים מוצגים בלי כותרת",c3:"8. תור חדש",c3n:"ללחוץ על ״מקום״, על ״שינוי״ או על השמירה כדי לראות עוד",c4:"9. הרכב היום",c4n:"נוסעים לא רואים את כפתור ההזמנה",c5:"10. התראות",c5n:"נהג. אפשר ללחוץ על הכפתור",c6:"11. התורים של נוסעת",c6n:"מצב ההסעה, הזזה וביטול",c7:"12. תור מטקסט חופשי",c7n:"ללחוץ על הדבקה, ואז על מילוי הפרטים. סבב 2",
@@ -361,9 +380,9 @@ carToday:"הרכב היום",miriamRide:"הסעה למרים",carNote:"בקשה 
 askRide:"מרים צריכה הסעה",todayAt:"היום",placeEx2:"מרפאת הדוגמה, רחוב הדוגמה 3",take:"ההסעה עליי",taken:"ההסעה עליך. מרים ודנה קיבלו הודעה.",carTaken:"הרכב אצל דנה",moved:"התור של מרים זז",movedTo:"מחר",askAgain:"ההסעה מחכה שוב לנהג",cancelled:"התור של דנה התבטל",carFreed:"הרכב פנוי בשעות האלה.",
 eye:"רופא עיניים",yoavDrives:"הנהג שלך: יואב",move:"הזזה",cancelAppt:"ביטול התור",physio:"פיזיותרפיה",waiting:"מחכים לתשובה מהנהגים",moveNote:"אם התור זז, הנהגים מקבלים בקשה חדשה.",
 pasteHow:"מעתיקים את ההודעה מהטלפון, וחוזרים לכאן.",pasteBtn:"הדבקת ההודעה",fromText:"תור מטקסט",paste:"ההודעה שקיבלת",pasteEx:"שלום, נקבע לך תור לבדיקת שמיעה ביום ראשון ב-10:00, רחוב הדוגמה 7",aiNote:"הכפתור הבא שולח את הטקסט לשירות AI חיצוני. אפשר גם למלא את הטופס ידנית.",extract:"מילוי הפרטים מהטקסט",found:"הפרטים שנמצאו",guessEnd:"שעת הסיום לא כתובה בהודעה. הנחנו חצי שעה, ואפשר לשנות.",foundTitle:"בדיקת שמיעה",foundDay:"יום ראשון",foundPlace:"רחוב הדוגמה 7",close:"המקום קרוב לבית. צריך את הרכב?",closeNote:"900 מטר מהבית",yesCar:"כן, צריך רכב",noWalk:"לא, ברגל",confirm:"אישור ושמירת התור"},
-en:{g1:"13. Settings",g1n:"Opens from your name. Turn 1, places in turn 2",g2:"14. Our places",g2n:"Edit works. Turn 2",settings:"Settings",back:"Back",langT:"Language",household:"Household",ourPlaces:"Our places",ourPlacesN:"8 saved places",homeAddr:"Home address",homeAddrN:"To check whether a place is close",inviteN:"Only the person who set up the household",signout:"Sign out",edit:"Edit",walkTag:"Walking distance",addPlace:"Add a place",placesNote:"The whole family sees these places and can update them.",addr:"Address",walkQ:"We walk there, no car needed",savePlace:"Save",delPlace:"Delete this place",delNote:"Existing appointments stay as they are.",edPlace:"Edit place",
+en:{g1:"13. Settings",g1n:"Opens from your name. Turn 1, places in turn 2",g2:"14. Our places",g2n:"Edit works. Turn 2",settings:"Settings",back:"Back",remove:"Remove",rmT:"Remove Yoav",rmNote:"Yoav's access ends at once. The appointments are deleted, car reservations are freed, and claimed rides wait for a driver again.",rmYes:"Remove from household",family:"Family members",familyN:"Invite and remove, only the person who set up the household",account:"Your account",chPass:"Change password",curPass:"Current password",newPass:"New password",pwNote:"At least 8 characters. Other devices are signed out.",savePass:"Save password",delAcc:"Delete account",delAccNote:"All your appointments and details are deleted. This can't be undone.",takeover:"Who manages the household after you?",delYes:"Delete for good",langT:"Language",household:"Household",ourPlaces:"Our places",ourPlacesN:"8 saved places",homeAddr:"Home address",homeAddrN:"To check whether a place is close",signout:"Sign out",edit:"Edit",walkTag:"Walking distance",addPlace:"Add a place",placesNote:"The whole family sees these places and can update them.",addr:"Address",walkQ:"We walk there, no car needed",savePlace:"Save",delPlace:"Delete this place",delNote:"Existing appointments stay as they are.",edPlace:"Edit place",
 x1:"7. You have the car: extend or return",x1n:"A driver. The buttons work. Turn 3",withYou:"You have the car",needMore:"Need more time?",extNext:"Miriam is waiting for a ride from",extWarn:"This overlaps Miriam's request, which has no driver yet.",ret:"I've returned the car",retOk:"Thanks. Yoav and Miriam have been told.",extYes:"Extend anyway",extOk:"Extended. Yoav has been told.",
-h1:"3. Set up a household",h1n:"Only the person who creates it, after phone and password",h2:"4. Invite the family",h2n:"Only the person who created it, for the whole family",h3:"5. The home page, first time",h3n:"Before any appointment is added",newHouse:"New household",houseName:"Household name",houseEx:"The Example family",yourName:"Your name",youDriveQ:"Can you drive the car?",roleD:"Yes, I can give rides",roleP:"No, I'll need rides",openHouse:"Set up household",inviteT:"Invite the family",later:"Later",joined:"Joined",notYet:"Invitation waiting",tagD:"Driver",tagP:"Passenger, doesn't drive",share:"Send the link",revoke:"Cancel it",another:"Invite someone else",roleQ:"Role",makeLink:"Create a link",linkNote:"Each link is for one person and lasts 7 days.",freeDay:"all day",noAppts:"No appointments yet",noApptsNote:"The whole family's appointments will show here.",
+h1:"3. Set up a household",h1n:"Only the person who creates it, after phone and password",h2:"4. Invite the family",h2n:"Only the person who created it, for the whole family",h3:"5. The home page, first time",h3n:"Before any appointment is added",newHouse:"New household",houseName:"Household name",houseEx:"The Example family",yourName:"Your name",youDriveQ:"Can you drive the car?",roleD:"Yes, I can give rides",roleP:"No, I'll need rides",openHouse:"Set up household",inviteT:"Invite the family",later:"Later",joined:"Joined",notYet:"Invitation waiting",tagD:"Driver",tagP:"Passenger, doesn't drive",share:"New link",revoke:"Cancel it",another:"Invite someone else",roleQ:"Role",makeLink:"Create a link",linkNote:"Each link is for one person and lasts 7 days.",freeDay:"all day",noAppts:"No appointments yet",noApptsNote:"The whole family's appointments will show here.",
 deskHead:"On a computer",d1:"15. Appointments, on a computer",d1n:"A driver. The car and notifications sit beside the appointments",d2:"16. The car this week, on a computer",d2n:"Solid blocks are reservations, dashed ones are requests without a driver",appName:"Family appointments and car",takenD:"You're driving. Miriam and Yoav have been told.",carYoav:"Yoav has the car",carWeek:"The car this week",prev:"Previous week",next:"Next week",sun:"Sunday",monToday:"Monday, today",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",danaMiriam:"Dana drives Miriam",weekNote:"Times include travel.",
 top:"Sketches: family appointments and car",topNote:"People and appointments are invented. The text above each page is a note, not part of the app.",
 s1:"1. Sign in",s1n:"For people who already joined",s2:"2. Join from a link",s2n:"Filled in by each invited person",c2:"6. Appointments, the home page",c2n:"A driver. Other people's appointments have no title",c3:"8. New appointment",c3n:"Press the place, Change or Save to see more",c4:"9. The car today",c4n:"Passengers don't see the reserve button",c5:"10. Notifications",c5n:"A driver. The button works",c6:"11. A passenger's appointments",c6n:"Ride status, moving and cancelling",c7:"12. Appointment from text",c7n:"Press paste, then fill in. Turn 2",
@@ -417,6 +436,11 @@ $("clashNoCar").onclick=()=>{shutClash();$("needCar").checked=false;form();$("fO
 $("clashShut").onclick=shutClash;$("clashSheet").onclick=e=>{if(e.target===$("clashSheet"))shutClash()};$("clashSheet").onkeydown=e=>{if(e.key==="Escape")shutClash()};
 $("fix").onclick=()=>{fixed=true;$("fTitle").dataset.v="foundTitle";$("fDate").dataset.v="foundDay";place.dataset.v="foundPlace";$("addr").hidden=true;$("fStart").value="10:00";$("fEnd").value="10:30";$("backTime").textContent="11:00";show(document.documentElement.lang);form();$("fTitle").closest("figure").scrollIntoView()};
 document.querySelectorAll("[data-lang],[data-t=other]").forEach(b=>b.addEventListener("click",form));
+const shutAll=()=>document.querySelectorAll("#rmS,#pwS,#delS").forEach(x=>x.hidden=true);
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>$(b.dataset.open).hidden=false);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=shutAll);
+["rmS","pwS","delS"].forEach(i=>{$(i).onclick=e=>{if(e.target===$(i))shutAll()};$(i).onkeydown=e=>{if(e.key==="Escape")shutAll()}});
+document.querySelectorAll("#heir button").forEach(b=>b.onclick=()=>document.querySelectorAll("#heir button").forEach(x=>x.setAttribute("aria-pressed",x===b)));
 show(location.hash==="#en"?"en":"he");
 </script>
 </body>

@@ -8,7 +8,7 @@ Status: **turn 1 specified, not built**. The project owner decided the open ques
 |---|---|---|---|
 | 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, move and cancel, notifications, first deployment | 6 January 2027 | specified |
 | 2 | Saved places, distance check, free-text extraction | 11 January 2027 | not started |
-| 3 | Race tests on the deployed app, edge cases, extending and returning, password reset, security review, interface polish, merge readiness | 17 January 2027 | not started |
+| 3 | Race tests on the deployed app, edge cases, extending and returning, password reset and change, removing members, deleting an account, security review, interface polish, merge readiness | 17 January 2027 | not started |
 
 Submission is due on 18 January 2027. Each turn ends with an entry in `docs/SPIRAL.md`: what was specified, what the checks showed, and what changed in this file as a result.
 
@@ -16,9 +16,9 @@ The five checks in `FRAMING.md` come first. If time runs short, polish and optio
 
 ## Data model
 
-- `households`: id, name, created_by, home_lat, home_lng
+- `households`: id, name, manager_id, home_lat, home_lng
 - `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`)
-- `household_invites`: id, household_id, name, role, code, expires_at, used_at
+- `household_invites`: id, household_id, name, role, code_hash, expires_at, used_at
 - `places`: id, household_id, name, address, lat, lng, walkable
 - `appointments`: id, household_id, owner_id, created_by, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
 - `appointment_details`: appointment_id, title, notes
@@ -35,6 +35,8 @@ This differs from the approved brief in four places:
 
 ## Rules the database enforces
 
+Threats, protections and their tests are in `docs/SECURITY.md`.
+
 - Row Level Security is on for every table.
 - Two reservations with status `blocked` or `claimed` cannot overlap in one household. A constraint refuses the overlap, not a check in the interface.
 - A claim is one conditional update that succeeds only while the ride is `pending`.
@@ -47,6 +49,7 @@ This differs from the approved brief in four places:
 1. **Joining a household.** The first user creates the household and chooses their own role in it. They then create one invitation per person, for a driver or a passenger, and send it as a link. The person gets the role of the invitation. A free choice would bypass the passenger restrictions. An invitation works once and expires after 7 days, because a link can be forwarded. Someone without the link can type its code. Joining takes one page: the name, already filled in from the invitation, a phone number and a password.
    - Setting up a household: phone number and password, then the household's name, one's own name and role, then the page for inviting the family. Inviting can be skipped and stays available in settings.
    - Only the person who created the household can invite, see waiting invitations and cancel them.
+   - A link is shown once, when it is created, because only the hash of its code is stored. "New link" on a waiting invitation creates another code and cancels the old one.
    - An invitation carries the invited person's name, which they can correct when they join.
    - The home address is asked for in turn 2, when the distance check needs it.
 2. **Statuses.** `blocked` is a driver's own use of the car. `claimed` is a passenger's ride that a driver took.
@@ -107,6 +110,15 @@ This differs from the approved brief in four places:
     - The car follows the owner's role. A driver's appointment reserves the car for that driver, and a passenger's appointment creates a pending ride.
     - The person who entered it sees its title, notes and place, and can move or cancel it. They do not see details of appointments the member entered.
 17. **Conflict warning.** While the form is being filled in, one short line says that the car is taken. Pressing save opens a window that says who has the car and when, with two choices: pick another time, or save without the car. The window also opens when the database refuses the reservation, since someone may have taken the car after the form was opened. Nothing is saved until the person chooses.
+18. **Changing a password.** Built in turn 3. In settings, with the current password. Other devices are signed out.
+19. **Family members.** The page for inviting the family also lists the members. Removing a member is built in turn 3.
+    - Only the household's manager can remove someone, and not themselves.
+    - Access ends at once. The removed person's appointments are deleted, their reservations are released, and rides they had claimed return to `pending`. The affected members are notified.
+    - The removed person keeps their account and can join another household with a new invitation.
+20. **Deleting an account.** Built in turn 3. In settings, with the current password.
+    - The sign-in account, profile, appointments and their details are deleted for good. Reservations and rides are treated as in decision 19.
+    - A manager first chooses another member to take over. If nobody else is in the household, the household is deleted too.
+21. **Manager.** `households.manager_id` is the person who created the household, until they hand it over. Where this document says "the person who created the household", it means the current manager.
 
 ## Risks to handle in turn 1
 
