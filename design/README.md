@@ -1,0 +1,42 @@
+# Design
+
+Open `sketches.html` in a browser. It shows the main pages in Hebrew and English, with invented people. The switch at the top changes the language. The sketches show layout and wording. They are not application code.
+
+## Idea
+
+The first question in this family is always "is the car free?", so the home page answers it before anything else. The status looks like a licence plate: yellow when the car is taken, white and green when it is free.
+
+## Pages
+
+| Page | Who | Turn |
+|---|---|---|
+| Sign in, create or join a household | everyone | 1 |
+| Appointments (home) | everyone | 1 |
+| Add or move an appointment, with the conflict warning | everyone | 1 |
+| Car day | everyone; only drivers can reserve | 1 |
+| Notifications, with "I'll take it" | everyone; only drivers can claim | 1 |
+| My rides | passenger | 1 |
+| Add from text, and the "close to home" question | everyone | 2 |
+
+Bottom navigation: Appointments, Car, Notifications. Settings, with the language, opens from the header.
+
+## Colours
+
+| Name | Value | Use |
+|---|---|---|
+| Ink | `#14323b` | text, main buttons |
+| Paper | `#f2f5f4` | page background |
+| Plate | `#f7c52d` | times when the car is taken |
+| Free | `#1d7a5f` | the car is free, a ride is covered |
+| Waiting | `#b4481e` | a ride without a driver, a conflict |
+
+A state is never shown by colour alone. It always has words too.
+
+## Rules
+
+- Phone first, 360 px wide and up. Touch targets are at least 44 px high.
+- Layout uses logical CSS properties (`inline-start`, not `left`), so Hebrew and English share one stylesheet.
+- Times stay left to right in both languages.
+- Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת".
+- Font: Heebo, with system fonts as a fallback.
+- Another member's appointment shows the owner and time only, never the title.

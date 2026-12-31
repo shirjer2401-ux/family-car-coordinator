@@ -6,4 +6,5 @@ A web app that helps one household keep its appointments in one place and share 
 
 - [Framing](FRAMING.md): the problem, the definition of done and what is out of scope
 - [Specification](docs/SPEC.md): current behavior and the decisions behind it
+- [Design](design/README.md): page sketches in Hebrew and English
 - [Spiral log](docs/SPIRAL.md): what each turn taught us

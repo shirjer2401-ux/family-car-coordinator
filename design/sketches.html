@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design sketches</title>
+<style>
+:root{--ink:#14323b;--soft:#506970;--paper:#f2f5f4;--card:#fff;--line:#d3dddb;--plate:#f7c52d;--free:#1d7a5f;--wait:#b4481e}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.45 Heebo,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#dfe7e5;padding:24px 16px 64px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--free);outline-offset:2px}
+.top{max-width:1240px;margin:0 auto 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.top h1{font-size:26px}
+.top p{color:var(--soft);max-width:60ch}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;min-height:44px;padding:0 18px}
+.lang [aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 28px;justify-items:center}
+figure{width:100%;max-width:375px}
+figcaption{margin-bottom:10px;font-weight:600}
+figcaption b{font-weight:700}
+figcaption span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.phone{background:var(--paper);border-radius:24px;min-height:690px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 0 #b9c7c4,0 12px 28px -18px #14323b88}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px}
+.bar h2{font-size:22px}
+.bar .me{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.body{padding:6px 18px 18px;display:grid;gap:14px;align-content:start;flex:1}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line)}
+.nav span{min-height:54px;display:grid;place-items:center;font-size:14px;color:var(--soft)}
+.nav .on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--ink)}
+.plate{display:flex;align-items:stretch;background:var(--plate);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.plate i{background:var(--ink);width:14px;flex:none}
+.plate div{padding:10px 14px}
+.plate.free{background:#fff;border-color:var(--free)}.plate.free i{background:var(--free)}.plate.free b{color:var(--free)}
+.plate b{display:block;font-size:22px;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{font-size:17px}
+.muted{color:var(--soft);font-size:14.5px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.time{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--free);font-weight:600}.wait{color:var(--wait);font-weight:600}
+.day{font-weight:700;margin-top:4px}
+.btn{min-height:48px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);padding:0 16px;font-weight:600;width:100%}
+.btn.main{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:14.5px;font-weight:600}
+input,textarea{width:100%;min-height:46px;border:1px solid #9fb1ae;border-radius:8px;background:#fff;padding:8px 12px;font-weight:400;font-size:16px}
+input.ltr{direction:ltr;text-align:start}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.check input{width:22px;min-height:22px;accent-color:var(--ink)}
+.alert{border:1.5px solid var(--wait);border-radius:10px;padding:12px 14px;background:#fff6f1}
+.road{position:relative;height:430px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hour{position:absolute;inset-inline:0;border-top:1px solid var(--line);padding-inline-start:10px;font-size:13px;color:var(--soft)}
+.slot{position:absolute;inset-inline:64px 10px;border-radius:8px;padding:7px 12px;background:var(--plate);border:1.5px solid var(--ink);font-size:14.5px;line-height:1.35}
+.slot.pend{background:#fff;border:2px dashed var(--wait)}
+.slot b{display:block}
+.unread{border-inline-start:5px solid var(--ink)}
+.or{text-align:center;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1 data-t="top"></h1><p data-t="topNote"></p></div>
+  <div class="lang"><button data-lang="he">עברית</button><button data-lang="en">English</button></div>
+</header>
+<main class="grid">
+
+<figure><figcaption><b data-t="c1"></b><span data-t="c1n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="signup"></h2><button class="me" data-t="other"></button></div>
+  <div class="body">
+    <label><span data-t="name"></span><input data-v="dana"></label>
+    <label><span data-t="email"></span><input class="ltr" value="dana@example.com"></label>
+    <label><span data-t="pass"></span><input class="ltr" type="password" value="example-pass"></label>
+    <label><span data-t="code"></span><input class="ltr" value="DRV-4821"></label>
+    <p class="muted" data-t="codeNote"></p>
+    <button class="btn main" data-t="join"></button>
+    <p class="or" data-t="or"></p>
+    <button class="btn" data-t="create"></button>
+  </div></div></figure>
+
+<figure><figcaption><b data-t="c2"></b><span data-t="c2n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="appts"></h2><button class="me" data-t="dana"></button></div>
+  <div class="body">
+    <div class="plate free"><i></i><div><b data-t="freeNow"></b><span data-t="freeUntil"></span> <span class="time">14:30</span></div></div>
+    <p class="day" data-t="today"></p>
+    <div class="card"><div class="row"><h3 data-t="dentist"></h3><span class="time">15:00–16:00</span></div><p class="muted" data-t="yoursCar"></p></div>
+    <div class="card"><div class="row"><h3 data-t="miriamAppt"></h3><span class="time">17:30–18:15</span></div><p class="wait" data-t="noDriver"></p></div>
+    <p class="day" data-t="tomorrow"></p>
+    <div class="card"><div class="row"><h3 data-t="yoavAppt"></h3><span class="time">09:00–10:00</span></div><p class="muted" data-t="walk"></p></div>
+    <button class="btn main" data-t="add"></button>
+  </div>
+  <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
+
+<figure><figcaption><b data-t="c3"></b><span data-t="c3n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="newAppt"></h2><button class="me" data-t="cancelForm"></button></div>
+  <div class="body">
+    <label><span data-t="title"></span><input data-v="haircut"></label>
+    <label><span data-t="place"></span><input data-v="placeEx"></label>
+    <div class="two"><label><span data-t="start"></span><input class="ltr" value="15:30"></label><label><span data-t="end"></span><input class="ltr" value="16:30"></label></div>
+    <label class="check"><input type="checkbox" checked><span data-t="needCar"></span></label>
+    <div class="two"><label><span data-t="before"></span><input class="ltr" value="30"></label><label><span data-t="after"></span><input class="ltr" value="30"></label></div>
+    <div class="alert" role="alert"><p class="wait"><span data-t="conflict"></span> <span class="time">14:30–16:30</span></p><p data-t="conflictFix"></p></div>
+    <button class="btn main" disabled data-t="save"></button>
+  </div></div></figure>
+
+<figure><figcaption><b data-t="c4"></b><span data-t="c4n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="carToday"></h2><button class="me" data-t="dana"></button></div>
+  <div class="body">
+    <div class="road">
+      <div class="hour" style="top:0">08:00</div><div class="hour" style="top:72px">10:00</div><div class="hour" style="top:144px">12:00</div><div class="hour" style="top:216px">14:00</div><div class="hour" style="top:288px">16:00</div><div class="hour" style="top:360px">18:00</div>
+      <div class="slot" style="top:36px;height:72px"><b data-t="yoav"></b><span class="time">09:00–11:00</span></div>
+      <div class="slot" style="top:234px;height:72px"><b data-t="danaYou"></b><span class="time">14:30–16:30</span></div>
+      <div class="slot pend" style="top:324px;height:63px"><b data-t="miriamRide"></b><span class="wait" data-t="noDriver"></span></div>
+    </div>
+    <p class="muted" data-t="carNote"></p>
+    <button class="btn main" data-t="reserve"></button>
+  </div>
+  <div class="nav"><span data-t="appts"></span><span class="on" data-t="car"></span><span data-t="notifs"></span></div></div></figure>
+
+<figure><figcaption><b data-t="c5"></b><span data-t="c5n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="notifs"></h2><button class="me" data-t="yoav"></button></div>
+  <div class="body">
+    <div class="card unread" id="ride"><h3 data-t="askRide"></h3><p><span data-t="todayAt"></span> <span class="time">17:30–18:15</span></p><p class="muted" data-t="placeEx2"></p><div style="margin-top:12px"><button class="btn main" id="take" data-t="take"></button><p class="ok" id="taken" hidden data-t="taken"></p></div></div>
+    <div class="card unread"><h3 data-t="carTaken"></h3><p><span data-t="todayAt"></span> <span class="time">14:30–16:30</span></p></div>
+    <div class="card"><h3 data-t="moved"></h3><p><span data-t="movedTo"></span> <span class="time">11:00–12:00</span></p><p class="wait" data-t="askAgain"></p></div>
+    <div class="card"><h3 data-t="cancelled"></h3><p class="muted" data-t="carFreed"></p></div>
+  </div>
+  <div class="nav"><span data-t="appts"></span><span data-t="car"></span><span class="on" data-t="notifs"></span></div></div></figure>
+
+<figure><figcaption><b data-t="c6"></b><span data-t="c6n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="appts"></h2><button class="me" data-t="miriam"></button></div>
+  <div class="body">
+    <div class="card"><div class="row"><h3 data-t="eye"></h3><span class="time">17:30–18:15</span></div><p class="ok" data-t="yoavDrives"></p><div class="two" style="margin-top:12px"><button class="btn" data-t="move"></button><button class="btn" data-t="cancelAppt"></button></div></div>
+    <div class="card"><div class="row"><h3 data-t="physio"></h3><span class="time">11:00–12:00</span></div><p class="wait" data-t="waiting"></p><div class="two" style="margin-top:12px"><button class="btn" data-t="move"></button><button class="btn" data-t="cancelAppt"></button></div></div>
+    <p class="muted" data-t="moveNote"></p>
+    <button class="btn main" data-t="add"></button>
+  </div>
+  <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
+
+<figure><figcaption><b data-t="c7"></b><span data-t="c7n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="fromText"></h2><button class="me" data-t="cancelForm"></button></div>
+  <div class="body">
+    <label><span data-t="paste"></span><textarea rows="3" data-v="pasteEx"></textarea></label>
+    <p class="muted" data-t="aiNote"></p>
+    <button class="btn" data-t="extract"></button>
+    <div class="card"><h3 data-t="found"></h3><p data-t="foundTitle"></p><p><span data-t="foundDay"></span> <span class="time">10:00–10:30</span></p><p data-t="foundPlace"></p></div>
+    <div class="card"><h3 data-t="close"></h3><p class="muted" data-t="closeNote"></p><div class="two" style="margin-top:12px"><button class="btn" data-t="yesCar"></button><button class="btn" data-t="noWalk"></button></div></div>
+    <button class="btn main" data-t="confirm"></button>
+  </div></div></figure>
+</main>
+<script>
+const T={
+he:{top:"סקיצות: תורים ורכב משפחתי",topNote:"האנשים והתורים מומצאים. המתג מחליף שפה וכיוון.",
+c1:"1. הצטרפות",c1n:"התפקיד נקבע לפי קוד ההזמנה",c2:"2. התורים, מסך הבית",c2n:"נהגת. תורים של אחרים מוצגים בלי כותרת",c3:"3. תור חדש",c3n:"הרכב תפוס, ולכן אי אפשר לשמור",c4:"4. הרכב היום",c4n:"נוסעים לא רואים את כפתור ההזמנה",c5:"5. התראות",c5n:"נהג. אפשר ללחוץ על הכפתור",c6:"6. התורים של נוסעת",c6n:"מצב ההסעה, הזזה וביטול",c7:"7. תור מטקסט חופשי",c7n:"סבב 2",
+signup:"הצטרפות",other:"English",name:"שם",email:"אימייל",pass:"סיסמה",code:"קוד הזמנה",codeNote:"הקוד מגיע ממי שפתח את משק הבית.",join:"הצטרפות למשפחה",or:"או",create:"פתיחת משק בית חדש",
+dana:"דנה",yoav:"יואב",miriam:"מרים",danaYou:"דנה (הרכב אצלך)",appts:"תורים",car:"רכב",notifs:"התראות",
+freeNow:"הרכב פנוי",freeUntil:"עד",today:"היום",tomorrow:"מחר",dentist:"רופא שיניים",yoursCar:"התור שלך, עם הרכב",miriamAppt:"תור של מרים",noDriver:"עדיין אין נהג",yoavAppt:"תור של יואב",walk:"בלי רכב",add:"הוספת תור",
+newAppt:"תור חדש",cancelForm:"ביטול",title:"כותרת",haircut:"תספורת",place:"מקום",placeEx:"רחוב הדוגמה 12",start:"התחלה",end:"סיום",needCar:"צריך את הרכב",before:"דקות נסיעה לפני",after:"דקות נסיעה אחרי",conflict:"הרכב אצל יואב בשעות",conflictFix:"אפשר לבחור שעה אחרת, או לשמור בלי הרכב.",save:"שמירת התור",
+carToday:"הרכב היום",miriamRide:"הסעה למרים",carNote:"בקשה בלי נהג לא תופסת את הרכב.",reserve:"הזמנת הרכב",
+askRide:"מרים צריכה הסעה",todayAt:"היום",placeEx2:"מרפאת הדוגמה, רחוב הדוגמה 3",take:"ההסעה עליי",taken:"ההסעה עליך. מרים ודנה קיבלו הודעה.",carTaken:"הרכב אצל דנה",moved:"התור של מרים זז",movedTo:"מחר",askAgain:"ההסעה מחכה שוב לנהג",cancelled:"התור של דנה התבטל",carFreed:"הרכב פנוי בשעות האלה.",
+eye:"רופא עיניים",yoavDrives:"הנהג שלך: יואב",move:"הזזה",cancelAppt:"ביטול התור",physio:"פיזיותרפיה",waiting:"מחכים לתשובה מהנהגים",moveNote:"אם התור זז, הנהגים מקבלים בקשה חדשה.",
+fromText:"תור מטקסט",paste:"ההודעה שקיבלת",pasteEx:"שלום, נקבע לך תור לבדיקת שמיעה ביום ראשון ב-10:00, רחוב הדוגמה 7",aiNote:"הטקסט נשלח לשירות AI חיצוני. אפשר גם למלא את הטופס ידנית.",extract:"מילוי הפרטים מהטקסט",found:"הפרטים שנמצאו",foundTitle:"בדיקת שמיעה",foundDay:"יום ראשון",foundPlace:"רחוב הדוגמה 7",close:"המקום קרוב לבית. צריך את הרכב?",closeNote:"900 מטר מהבית",yesCar:"כן, צריך רכב",noWalk:"לא, ברגל",confirm:"אישור ושמירת התור"},
+en:{top:"Sketches: family appointments and car",topNote:"People and appointments are invented. The switch changes language and direction.",
+c1:"1. Join",c1n:"The invite code sets the role",c2:"2. Appointments, the home page",c2n:"A driver. Other people's appointments have no title",c3:"3. New appointment",c3n:"The car is taken, so saving is off",c4:"4. The car today",c4n:"Passengers don't see the reserve button",c5:"5. Notifications",c5n:"A driver. The button works",c6:"6. A passenger's appointments",c6n:"Ride status, moving and cancelling",c7:"7. Appointment from text",c7n:"Turn 2",
+signup:"Join",other:"עברית",name:"Name",email:"Email",pass:"Password",code:"Invite code",codeNote:"Get the code from whoever set up the household.",join:"Join the family",or:"or",create:"Set up a new household",
+dana:"Dana",yoav:"Yoav",miriam:"Miriam",danaYou:"Dana (you have the car)",appts:"Appointments",car:"Car",notifs:"Notifications",
+freeNow:"The car is free",freeUntil:"until",today:"Today",tomorrow:"Tomorrow",dentist:"Dentist",yoursCar:"Yours, with the car",miriamAppt:"Miriam's appointment",noDriver:"No driver yet",yoavAppt:"Yoav's appointment",walk:"No car needed",add:"Add appointment",
+newAppt:"New appointment",cancelForm:"Cancel",title:"Title",haircut:"Haircut",place:"Place",placeEx:"12 Example Street",start:"Start",end:"End",needCar:"I need the car",before:"Travel minutes before",after:"Travel minutes after",conflict:"Yoav has the car",conflictFix:"Pick another time, or save without the car.",save:"Save appointment",
+carToday:"The car today",miriamRide:"Ride for Miriam",carNote:"A request without a driver doesn't hold the car.",reserve:"Reserve the car",
+askRide:"Miriam needs a ride",todayAt:"Today",placeEx2:"Example Clinic, 3 Example Street",take:"I'll take it",taken:"You're driving. Miriam and Dana have been told.",carTaken:"Dana has the car",moved:"Miriam's appointment moved",movedTo:"Tomorrow",askAgain:"The ride needs a driver again",cancelled:"Dana's appointment was cancelled",carFreed:"The car is free at that time.",
+eye:"Eye doctor",yoavDrives:"Yoav is driving you",move:"Move",cancelAppt:"Cancel it",physio:"Physiotherapy",waiting:"Waiting for a driver to answer",moveNote:"If you move an appointment, the drivers are asked again.",
+fromText:"Appointment from text",paste:"The message you received",pasteEx:"Hello, your hearing test is booked for Sunday at 10:00, 7 Example Street",aiNote:"The text is sent to an outside AI service. You can fill in the form yourself instead.",extract:"Fill in from text",found:"Details found",foundTitle:"Hearing test",foundDay:"Sunday",foundPlace:"7 Example Street",close:"This is close to home. Need the car?",closeNote:"900 metres from home",yesCar:"Yes, I need it",noWalk:"No, I'll walk",confirm:"Confirm and save"}};
+function show(l){
+  document.documentElement.lang=l;document.documentElement.dir=l==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]??"MISSING "+e.dataset.t);
+  document.querySelectorAll("[data-v]").forEach(e=>e.value=T[l][e.dataset.v]??"MISSING "+e.dataset.v);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>show(b.dataset.lang));
+document.querySelector('[data-t=other]').onclick=()=>show(document.documentElement.lang==="he"?"en":"he");
+document.getElementById("take").onclick=e=>{e.target.hidden=true;document.getElementById("taken").hidden=false};
+show(location.hash==="#en"?"en":"he");
+</script>
+</body>
+</html>

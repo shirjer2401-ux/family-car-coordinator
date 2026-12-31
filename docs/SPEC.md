@@ -54,7 +54,7 @@ This differs from the approved brief in three places:
 6. **Who is told about a move or a cancellation.** Every other member of the household, as the lecturer asked, including when no car was involved. The notification names the owner and the time, never the title.
 7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. Drivers also see the location of a passenger's appointment that needs a ride.
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
-9. **Screen size.** Pages are designed for a phone first.
+9. **Screen size.** Pages are designed for a phone first. The sketches are in `design/`.
 
 ## Risks to handle in turn 2
 

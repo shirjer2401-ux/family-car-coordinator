@@ -6,7 +6,7 @@ Read `FRAMING.md` for the problem and definition of done, and `docs/SPEC.md` for
 
 ## State
 
-No application code yet. Turn 1 is specified in `docs/SPEC.md`.
+No application code yet. Turn 1 is specified in `docs/SPEC.md`, and the page sketches are in `design/`.
 
 ## Stack
 
@@ -35,7 +35,7 @@ No application code yet. Turn 1 is specified in `docs/SPEC.md`.
 ## Agents
 
 - **Backend agent:** migrations, security policies, database functions, server functions and their tests.
-- **Frontend agent:** pages, components and their tests. Does not edit migrations.
+- **Frontend agent:** pages, components, translations and their tests. Follows `design/`. Does not edit migrations.
 - Agree on the database functions and types in the specification before the two work in parallel.
 
 ## Tools
