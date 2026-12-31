@@ -135,6 +135,13 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - Distance is a straight line and the real walk is longer, so minutes = distance x 1.3 / 80 metres a minute, rounded up to 5. It is an estimate and is shown as "about". The rules compare metres, not minutes.
     - "I need the car" can always be changed by hand.
     - This refines the approved check 1. The approved text had one list for the family and one distance for everyone.
+23. **How a notification appears.** Built in turn 1.
+    - While the app is open, a new notification appears at once as a strip at the top of any page. It does not cover the form or stop what the person is doing. A ride request has "I'll take it" and "Later" in the strip.
+    - A number beside "Notifications" shows how many are unread, until they are read.
+    - When one driver claims a ride, the strip and the button change by themselves for the other driver: the ride is covered, and who is driving. The ride also shows as taken in the appointments and the car day.
+    - If the other driver presses before the change arrives, the database refuses and the app says who already took the ride.
+    - After the connection drops, or when the app is opened again, missed notifications and the current state are loaded. A notification is stored in the database first, so none is lost.
+    - Nothing appears while the app is closed. That stays out of scope.
 
 ## Risks to handle in turn 1
 
@@ -152,6 +159,7 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
 
 ## Ideas, not planned
 
+- "Send on WhatsApp" for a passenger with a pending ride. It opens WhatsApp with a ready message and a link to the app, and the person chooses whom to send it to. It uses no paid service and the app sends nothing by itself. It helps while the app has no notifications when closed.
 - Sign-in with Google, for members who have an account.
 - Installing the app from the browser (PWA). Considered in turn 3 only if time allows.
 - Sharing a message straight from the phone's messages to the app. Works on Android only, after installing the app from the browser. Considered in turn 3 with the PWA.
