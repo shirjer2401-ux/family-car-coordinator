@@ -24,3 +24,4 @@ One entry per turn, written while the work happens.
 - The owner asked for a way to keep the car longer when nobody needs it next. It is specified as extending a running reservation, and it goes to turn 3 because it is not one of the five approved checks.
 - The owner added returning the car early, next to extending it.
 - The owner saw that many saved places would push the rest of the form off the screen. The form now shows two recent places and finds the others by typing.
+- The full list of places first opened inside the form and pushed it down. The owner preferred a window over the form with search, which leaves more room for the list.
