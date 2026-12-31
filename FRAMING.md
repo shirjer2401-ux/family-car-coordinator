@@ -37,8 +37,8 @@ Each item is done when its checks pass.
 - The database itself refuses a passenger who tries to claim a ride or reserve the car, even when the request bypasses the interface.
 
 ### 5. Moving and cancelling
-- Cancelling an appointment releases its reservation or ride and notifies the family members affected.
-- Moving an appointment checks the new time for conflicts, updates the reservation and notifies the family members affected.
+- Cancelling an appointment releases its reservation or ride and notifies the other family members in real time.
+- Moving an appointment checks the new time for conflicts, updates its reservation or claimed ride, and notifies the other family members in real time.
 
 ## Out of scope
 

@@ -6,14 +6,15 @@ Read `FRAMING.md` for the problem and definition of done, and `docs/SPEC.md` for
 
 ## State
 
-No application code yet. The decisions listed in `docs/SPEC.md` are open.
+No application code yet. Turn 1 is specified in `docs/SPEC.md`.
 
 ## Stack
 
 - React, TypeScript and Vite, deployed on Netlify
 - Supabase for the database, sign-in and realtime
-- Groq or OpenRouter for text extraction, called only from the server (turn 2)
+- Groq for text extraction and OpenStreetMap Nominatim for addresses, both called only from the server (turn 2)
 - Free tiers only
+- Interface in Hebrew and English, phone first. No text is written directly in a component.
 
 ## Way of working
 
@@ -36,3 +37,11 @@ No application code yet. The decisions listed in `docs/SPEC.md` are open.
 - **Backend agent:** migrations, security policies, database functions, server functions and their tests.
 - **Frontend agent:** pages, components and their tests. Does not edit migrations.
 - Agree on the database functions and types in the specification before the two work in parallel.
+
+## Tools
+
+Each extra tool uses context and widens permissions, so the list stays short. Ask before connecting a new one.
+
+- `/code-review` before closing a turn, `/security-review` in turn 3, `/run` to see the app working.
+- Supabase MCP (planned, turn 1): development project with invented data only, read-only. Changes still go through migrations.
+- Playwright MCP (planned, turn 1): checking pages in a browser.

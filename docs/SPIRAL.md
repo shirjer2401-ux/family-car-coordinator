@@ -7,3 +7,11 @@ One entry per turn, written while the work happens.
 - The lecturer approved the brief.
 - Turning the brief into a specification exposed 6 open decisions, listed in `docs/SPEC.md`.
 - Two changes from the turn plan suggested in the brief. The atomic claim moves from turn 3 to turn 1, because "I'll take it" is unsafe without it. The first deployment also moves to turn 1, so that deployment problems appear early.
+
+### 28 to 31 December 2026: decisions
+
+- The owner decided the 6 open questions. All proposals were accepted.
+- The decision on privacy changed the data model. Hiding only the title and notes is not possible with row policies on one table, so `appointments` was split into three.
+- The owner asked for Hebrew and English instead of one language. Stored notification sentences would freeze the sender's language, so notifications now store a type and data.
+- A second reading of the lecturer's approval showed a gap. He asked to notify "the other family members" of a move or cancellation, and the framing said only "the family members affected". The framing was corrected.
+- Work started later than planned. The repository was opened on 31 December, although the framing and draft specification date from 24 December.
