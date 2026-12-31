@@ -30,3 +30,4 @@ One entry per turn, written while the work happens.
 - The owner wants to enter appointments for family members. This needed `created_by` on appointments and one exception to the privacy rule, so it went into turn 1 before the tables exist.
 - The owner wants to keep the car after an appointment. The travel margin after it became the question "When is the car back?".
 - Reviewing the message page showed that wrong details could not be corrected there. It now leads to the filled-in form.
+- After several additions the owner found the appointment form too long. It now shows the essentials, and opens the rest when asked.

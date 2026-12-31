@@ -60,9 +60,11 @@ A state is never shown by colour alone. It always has words too.
 
 ## Rules
 
+- Long forms show only what is almost always needed. In the appointment form, recent places open from the place field, and the car's travel and return times sit behind one summary line with "Change".
 - Phone first, 360 px wide and up, with two pages widened for a computer. Touch targets are at least 44 px high.
 - Layout uses logical CSS properties (`inline-start`, not `left`), so Hebrew and English share one stylesheet.
 - Times stay left to right in both languages.
 - Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת".
 - Font: Heebo, with system fonts as a fallback.
 - Another member's appointment shows the owner and time only, never the title.
+- "Who is it for?" appears only for the person who created the household.
