@@ -19,7 +19,16 @@ The first question in this family is always "is the car free?", so the home page
 | My rides | passenger | 1 |
 | Add from text, and the "close to home" question | everyone | 2 |
 
-Bottom navigation: Appointments, Car, Notifications. Settings, with the language, opens from the header.
+Navigation: Appointments, Car, Notifications. Settings, with the language, opens from the header.
+
+## On a computer
+
+It is one app that rearranges itself. From 1000 px wide:
+
+- Navigation moves from the bottom to the side, and settings open from its foot.
+- Appointments shows the car status and notifications beside the list.
+- Car shows a whole week, starting on Sunday, instead of one day.
+- Forms keep their phone width and sit in the centre. Notifications stays a single list.
 
 ## Colours
 
@@ -35,7 +44,7 @@ A state is never shown by colour alone. It always has words too.
 
 ## Rules
 
-- Phone first, 360 px wide and up. Touch targets are at least 44 px high.
+- Phone first, 360 px wide and up, with two pages widened for a computer. Touch targets are at least 44 px high.
 - Layout uses logical CSS properties (`inline-start`, not `left`), so Hebrew and English share one stylesheet.
 - Times stay left to right in both languages.
 - Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת".

@@ -55,7 +55,7 @@ This differs from the approved brief in four places:
 6. **Who is told about a move or a cancellation.** Every other member of the household, as the lecturer asked, including when no car was involved. The notification names the owner and the time, never the title.
 7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. Drivers also see the location of a passenger's appointment that needs a ride.
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
-9. **Screen size.** Pages are designed for a phone first. The sketches are in `design/`.
+9. **Screen size.** Pages are designed for a phone first. On a computer, appointments and the car week use the extra width. The sketches are in `design/`.
 10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests the household's saved places, and choosing one fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
 
 ## Risks to handle in turn 2
