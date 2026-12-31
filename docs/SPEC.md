@@ -16,9 +16,9 @@ The five checks in `FRAMING.md` come first. If time runs short, polish and optio
 
 ## Data model
 
-- `households`: id, name, home_lat, home_lng
+- `households`: id, name, created_by, home_lat, home_lng
 - `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`)
-- `household_invites`: id, household_id, role, code, expires_at, used_at
+- `household_invites`: id, household_id, name, role, code, expires_at, used_at
 - `places`: id, household_id, name, address, lat, lng, walkable
 - `appointments`: id, household_id, owner_id, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
 - `appointment_details`: appointment_id, title, notes
@@ -45,6 +45,10 @@ This differs from the approved brief in four places:
 ## Decisions
 
 1. **Joining a household.** The first user creates the household and chooses their own role in it. They then create one invitation per person, for a driver or a passenger, and send it as a link. The person gets the role of the invitation. A free choice would bypass the passenger restrictions. An invitation works once and expires after 7 days, because a link can be forwarded. Someone without the link can type its code. Joining takes two short steps: phone number and password, then the name the family sees.
+   - Setting up a household: phone number and password, then the household's name, one's own name and role, then the page for inviting the family. Inviting can be skipped and stays available in settings.
+   - Only the person who created the household can invite, see waiting invitations and cancel them.
+   - An invitation carries the invited person's name, which they can correct when they join.
+   - The home address is asked for in turn 2, when the distance check needs it.
 2. **Statuses.** `blocked` is a driver's own use of the car. `claimed` is a passenger's ride that a driver took.
 3. **Pending rides.** A pending ride does not hold the car. The conflict check runs when a driver claims it. If the car is taken by then, the claim is refused with a reason and the ride stays pending.
 4. **Length of a reservation.** For an appointment, the car is held from its start to its end plus a travel margin on each side. The margin is 30 minutes by default and can be edited. A reservation without an appointment uses exactly the times entered.

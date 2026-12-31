@@ -51,6 +51,7 @@ input,textarea{width:100%;min-height:46px;border:1px solid #9fb1ae;border-radius
 input.ltr{direction:ltr;text-align:start}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
 .check input{width:22px;min-height:22px;accent-color:var(--ink)}
+fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
 .link{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;justify-self:start;padding:0;font-weight:600}
 .alert{border:1.5px solid var(--wait);border-radius:10px;padding:12px 14px;background:#fff6f1}
 .road{position:relative;height:430px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -123,6 +124,43 @@ input.ltr{direction:ltr;text-align:start}
     <p class="muted" data-t="nameNote"></p>
     <button class="btn main" data-t="join"></button>
   </div></div></figure>
+
+<figure><figcaption><b data-t="h1"></b><span data-t="h1n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="newHouse"></h2><button class="me" data-t="other"></button></div>
+  <div class="body">
+    <label><span data-t="houseName"></span><input data-v="houseEx"></label>
+    <label><span data-t="yourName"></span><input data-v="dana"></label>
+    <fieldset><legend data-t="youDriveQ"></legend>
+      <label class="check"><input type="radio" name="r1" checked><span data-t="roleD"></span></label>
+      <label class="check"><input type="radio" name="r1"><span data-t="roleP"></span></label>
+    </fieldset>
+    <button class="btn main" data-t="openHouse"></button>
+  </div></div></figure>
+
+<figure><figcaption><b data-t="h2"></b><span data-t="h2n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="inviteT"></h2><button class="me" data-t="later"></button></div>
+  <div class="body">
+    <div class="card"><div class="row"><h3 data-t="yoav"></h3><span class="ok" data-t="joined"></span></div><p class="muted" data-t="tagD"></p></div>
+    <div class="card"><div class="row"><h3 data-t="miriam"></h3><span class="wait" data-t="notYet"></span></div><p class="muted" data-t="tagP"></p><div class="two" style="margin-top:12px"><button class="btn" data-t="share"></button><button class="btn" data-t="revoke"></button></div></div>
+    <p class="day" data-t="another"></p>
+    <label><span data-t="name"></span><input></label>
+    <fieldset><legend data-t="roleQ"></legend>
+      <label class="check"><input type="radio" name="r2" checked><span data-t="tagD"></span></label>
+      <label class="check"><input type="radio" name="r2"><span data-t="tagP"></span></label>
+    </fieldset>
+    <button class="btn main" data-t="makeLink"></button>
+    <p class="muted" data-t="linkNote"></p>
+  </div></div></figure>
+
+<figure><figcaption><b data-t="h3"></b><span data-t="h3n"></span></figcaption><div class="phone">
+  <div class="bar"><h2 data-t="appts"></h2><button class="me" data-t="dana"></button></div>
+  <div class="body">
+    <div class="plate free"><i></i><div><b data-t="freeNow"></b><span data-t="freeDay"></span></div></div>
+    <div class="card"><h3 data-t="noAppts"></h3><p class="muted" data-t="noApptsNote"></p></div>
+    <button class="btn main" data-t="add"></button>
+    <button class="btn" data-t="inviteT"></button>
+  </div>
+  <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
 
 <figure><figcaption><b data-t="c2"></b><span data-t="c2n"></span></figcaption><div class="phone">
   <div class="bar"><h2 data-t="appts"></h2><button class="me" data-t="dana"></button></div>
@@ -240,9 +278,10 @@ input.ltr{direction:ltr;text-align:start}
 </section>
 <script>
 const T={
-he:{deskHead:"במחשב",d1:"10. תורים, במחשב",d1n:"נהגת. הרכב וההתראות ליד התורים",d2:"11. הרכב השבוע, במחשב",d2n:"הזמנות מלאות, ובקו מקווקו בקשות בלי נהג",appName:"תורים ורכב משפחתי",takenD:"ההסעה עליך. מרים ויואב קיבלו הודעה.",carYoav:"הרכב אצל יואב",carWeek:"הרכב השבוע",prev:"השבוע הקודם",next:"השבוע הבא",sun:"ראשון",monToday:"שני, היום",tue:"שלישי",wed:"רביעי",thu:"חמישי",fri:"שישי",sat:"שבת",danaMiriam:"דנה מסיעה את מרים",weekNote:"השעות כוללות את זמן הנסיעה.",
+he:{h1:"4. פתיחת משק בית",h1n:"אחרי בחירת טלפון וסיסמה",h2:"5. הזמנת המשפחה",h2n:"נפתח מיד אחרי הפתיחה, ותמיד זמין בהגדרות",h3:"6. מסך הבית בפעם הראשונה",h3n:"לפני שנוסף תור",newHouse:"משק בית חדש",houseName:"שם משק הבית",houseEx:"המשפחה לדוגמה",yourName:"השם שלך",youDriveQ:"נוהגים ברכב המשפחתי?",roleD:"כן, אפשר לבקש ממני הסעות",roleP:"לא, אצטרך הסעות",openHouse:"פתיחת משק הבית",inviteT:"הזמנת המשפחה",later:"אחר כך",joined:"במשפחה",notYet:"ההזמנה ממתינה",tagD:"עם נהיגה",tagP:"בלי נהיגה, עם בקשות הסעה",share:"שליחת הקישור",revoke:"ביטול ההזמנה",another:"הזמנה נוספת",roleQ:"תפקיד",makeLink:"יצירת קישור",linkNote:"כל קישור מתאים לאדם אחד ותקף ל-7 ימים.",freeDay:"כל היום",noAppts:"עוד אין תורים",noApptsNote:"התורים של כל המשפחה יופיעו כאן.",
+deskHead:"במחשב",d1:"13. תורים, במחשב",d1n:"נהגת. הרכב וההתראות ליד התורים",d2:"14. הרכב השבוע, במחשב",d2n:"הזמנות מלאות, ובקו מקווקו בקשות בלי נהג",appName:"תורים ורכב משפחתי",takenD:"ההסעה עליך. מרים ויואב קיבלו הודעה.",carYoav:"הרכב אצל יואב",carWeek:"הרכב השבוע",prev:"השבוע הקודם",next:"השבוע הבא",sun:"ראשון",monToday:"שני, היום",tue:"שלישי",wed:"רביעי",thu:"חמישי",fri:"שישי",sat:"שבת",danaMiriam:"דנה מסיעה את מרים",weekNote:"השעות כוללות את זמן הנסיעה.",
 top:"סקיצות: תורים ורכב משפחתי",topNote:"האנשים והתורים מומצאים. המתג מחליף שפה וכיוון.",
-s1:"1. כניסה",s1n:"למי שכבר רשום",s2:"2. הצטרפות מקישור",s2n:"הקישור קובע את המשפחה ואת התפקיד",s3:"3. השם שלך",s3n:"השלב השני והאחרון",c2:"4. התורים, מסך הבית",c2n:"נהגת. תורים של אחרים מוצגים בלי כותרת",c3:"5. תור חדש",c3n:"הרכב תפוס, ולכן אי אפשר לשמור",c4:"6. הרכב היום",c4n:"נוסעים לא רואים את כפתור ההזמנה",c5:"7. התראות",c5n:"נהג. אפשר ללחוץ על הכפתור",c6:"8. התורים של נוסעת",c6n:"מצב ההסעה, הזזה וביטול",c7:"9. תור מטקסט חופשי",c7n:"סבב 2",
+s1:"1. כניסה",s1n:"למי שכבר רשום",s2:"2. הצטרפות מקישור",s2n:"הקישור קובע את המשפחה ואת התפקיד",s3:"3. השם שלך",s3n:"השלב השני והאחרון",c2:"7. התורים, מסך הבית",c2n:"נהגת. תורים של אחרים מוצגים בלי כותרת",c3:"8. תור חדש",c3n:"הרכב תפוס, ולכן אי אפשר לשמור",c4:"9. הרכב היום",c4n:"נוסעים לא רואים את כפתור ההזמנה",c5:"10. התראות",c5n:"נהג. אפשר ללחוץ על הכפתור",c6:"11. התורים של נוסעת",c6n:"מצב ההסעה, הזזה וביטול",c7:"12. תור מטקסט חופשי",c7n:"סבב 2",
 signin:"כניסה",other:"English",user:"מספר טלפון",remember:"לזכור אותי במכשיר הזה",pass:"סיסמה",enter:"כניסה",forgot:"שכחתי סיסמה",forgotNote:"הבקשה תישלח למי שפתח את משק הבית.",resetAsk:"בקשה לסיסמה חדשה: מרים",resetNote:"כדאי לוודא בטלפון שהבקשה אמיתית.",resetMake:"יצירת סיסמה זמנית",resetCode:"למסור למרים, בתוקף לשעה:",firstTime:"פעם ראשונה כאן?",haveCode:"יש לי קוד הזמנה",invited:"דנה הזמינה אותך",invitedNote:"אפשר יהיה לנהל כאן את התורים שלך ולבקש הסעות.",userNote:"המספר משמש רק לכניסה. לא נשלח SMS.",pickPass:"בחירת סיסמה",passNote:"לפחות 8 תווים",cont:"המשך",callYou:"איך לקרוא לך?",name:"שם",nameNote:"זה השם שהמשפחה תראה.",join:"הצטרפות למשפחה",create:"פתיחת משק בית חדש",
 dana:"דנה",yoav:"יואב",miriam:"מרים",danaYou:"דנה (הרכב אצלך)",appts:"תורים",car:"רכב",notifs:"התראות",
 freeNow:"הרכב פנוי",freeUntil:"עד",today:"היום",tomorrow:"מחר",dentist:"רופא שיניים",yoursCar:"התור שלך, עם הרכב",miriamAppt:"תור של מרים",noDriver:"עדיין אין נהג",yoavAppt:"תור של יואב",walk:"בלי רכב",add:"הוספת תור",
@@ -251,9 +290,10 @@ carToday:"הרכב היום",miriamRide:"הסעה למרים",carNote:"בקשה 
 askRide:"מרים צריכה הסעה",todayAt:"היום",placeEx2:"מרפאת הדוגמה, רחוב הדוגמה 3",take:"ההסעה עליי",taken:"ההסעה עליך. מרים ודנה קיבלו הודעה.",carTaken:"הרכב אצל דנה",moved:"התור של מרים זז",movedTo:"מחר",askAgain:"ההסעה מחכה שוב לנהג",cancelled:"התור של דנה התבטל",carFreed:"הרכב פנוי בשעות האלה.",
 eye:"רופא עיניים",yoavDrives:"הנהג שלך: יואב",move:"הזזה",cancelAppt:"ביטול התור",physio:"פיזיותרפיה",waiting:"מחכים לתשובה מהנהגים",moveNote:"אם התור זז, הנהגים מקבלים בקשה חדשה.",
 fromText:"תור מטקסט",paste:"ההודעה שקיבלת",pasteEx:"שלום, נקבע לך תור לבדיקת שמיעה ביום ראשון ב-10:00, רחוב הדוגמה 7",aiNote:"הטקסט נשלח לשירות AI חיצוני. אפשר גם למלא את הטופס ידנית.",extract:"מילוי הפרטים מהטקסט",found:"הפרטים שנמצאו",foundTitle:"בדיקת שמיעה",foundDay:"יום ראשון",foundPlace:"רחוב הדוגמה 7",close:"המקום קרוב לבית. צריך את הרכב?",closeNote:"900 מטר מהבית",yesCar:"כן, צריך רכב",noWalk:"לא, ברגל",confirm:"אישור ושמירת התור"},
-en:{deskHead:"On a computer",d1:"10. Appointments, on a computer",d1n:"A driver. The car and notifications sit beside the appointments",d2:"11. The car this week, on a computer",d2n:"Solid blocks are reservations, dashed ones are requests without a driver",appName:"Family appointments and car",takenD:"You're driving. Miriam and Yoav have been told.",carYoav:"Yoav has the car",carWeek:"The car this week",prev:"Previous week",next:"Next week",sun:"Sunday",monToday:"Monday, today",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",danaMiriam:"Dana drives Miriam",weekNote:"Times include travel.",
+en:{h1:"4. Set up a household",h1n:"After choosing a phone number and password",h2:"5. Invite the family",h2n:"Opens right after setup, and stays in settings",h3:"6. The home page, first time",h3n:"Before any appointment is added",newHouse:"New household",houseName:"Household name",houseEx:"The Example family",yourName:"Your name",youDriveQ:"Can you drive the car?",roleD:"Yes, I can give rides",roleP:"No, I'll need rides",openHouse:"Set up household",inviteT:"Invite the family",later:"Later",joined:"Joined",notYet:"Invitation waiting",tagD:"Driver",tagP:"Passenger, doesn't drive",share:"Send the link",revoke:"Cancel it",another:"Invite someone else",roleQ:"Role",makeLink:"Create a link",linkNote:"Each link is for one person and lasts 7 days.",freeDay:"all day",noAppts:"No appointments yet",noApptsNote:"The whole family's appointments will show here.",
+deskHead:"On a computer",d1:"13. Appointments, on a computer",d1n:"A driver. The car and notifications sit beside the appointments",d2:"14. The car this week, on a computer",d2n:"Solid blocks are reservations, dashed ones are requests without a driver",appName:"Family appointments and car",takenD:"You're driving. Miriam and Yoav have been told.",carYoav:"Yoav has the car",carWeek:"The car this week",prev:"Previous week",next:"Next week",sun:"Sunday",monToday:"Monday, today",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",danaMiriam:"Dana drives Miriam",weekNote:"Times include travel.",
 top:"Sketches: family appointments and car",topNote:"People and appointments are invented. The switch changes language and direction.",
-s1:"1. Sign in",s1n:"For people who already joined",s2:"2. Join from a link",s2n:"The link sets the family and the role",s3:"3. Your name",s3n:"The second and last step",c2:"4. Appointments, the home page",c2n:"A driver. Other people's appointments have no title",c3:"5. New appointment",c3n:"The car is taken, so saving is off",c4:"6. The car today",c4n:"Passengers don't see the reserve button",c5:"7. Notifications",c5n:"A driver. The button works",c6:"8. A passenger's appointments",c6n:"Ride status, moving and cancelling",c7:"9. Appointment from text",c7n:"Turn 2",
+s1:"1. Sign in",s1n:"For people who already joined",s2:"2. Join from a link",s2n:"The link sets the family and the role",s3:"3. Your name",s3n:"The second and last step",c2:"7. Appointments, the home page",c2n:"A driver. Other people's appointments have no title",c3:"8. New appointment",c3n:"The car is taken, so saving is off",c4:"9. The car today",c4n:"Passengers don't see the reserve button",c5:"10. Notifications",c5n:"A driver. The button works",c6:"11. A passenger's appointments",c6n:"Ride status, moving and cancelling",c7:"12. Appointment from text",c7n:"Turn 2",
 signin:"Sign in",other:"עברית",user:"Phone number",remember:"Remember me on this device",pass:"Password",enter:"Sign in",forgot:"I forgot my password",forgotNote:"The request goes to whoever set up the household.",resetAsk:"New password request: Miriam",resetNote:"Call to check that the request is real.",resetMake:"Create a temporary password",resetCode:"Give this to Miriam, valid for 1 hour:",firstTime:"First time here?",haveCode:"I have an invite code",invited:"Dana invited you",invitedNote:"You can keep your appointments here and ask for rides.",userNote:"The number is only for signing in. We don't send an SMS.",pickPass:"Choose a password",passNote:"At least 8 characters",cont:"Continue",callYou:"What should we call you?",name:"Name",nameNote:"This is the name your family will see.",join:"Join the family",create:"Set up a new household",
 dana:"Dana",yoav:"Yoav",miriam:"Miriam",danaYou:"Dana (you have the car)",appts:"Appointments",car:"Car",notifs:"Notifications",
 freeNow:"The car is free",freeUntil:"until",today:"Today",tomorrow:"Tomorrow",dentist:"Dentist",yoursCar:"Yours, with the car",miriamAppt:"Miriam's appointment",noDriver:"No driver yet",yoavAppt:"Yoav's appointment",walk:"No car needed",add:"Add appointment",
