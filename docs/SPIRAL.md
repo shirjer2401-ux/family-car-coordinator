@@ -26,3 +26,4 @@ One entry per turn, written while the work happens.
 - The owner saw that many saved places would push the rest of the form off the screen. The form now shows two recent places and finds the others by typing.
 - The full list of places first opened inside the form and pushed it down. The owner preferred a window over the form with search, which leaves more room for the list.
 - The owner asked for a page to manage saved places. Adding it showed that settings had no sketch either, so both were added.
+- The owner wanted the app to find the clinic's message among the phone's SMS. A web app cannot read SMS, so the closest safe flow was specified: copy the message and paste it with one button. Asking for the health fund was dropped because it was only needed for filtering messages.

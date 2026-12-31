@@ -86,6 +86,13 @@ This differs from the approved brief in four places:
     - "Our places" lists the saved places. Every member can add, correct or delete one, and mark it as walkable.
     - An appointment keeps its own copy of the place, so changing or deleting a place does not change existing appointments. `needs_car` is decided when an appointment is saved and is not recalculated.
     - Only the person who created the household can change the home address.
+15. **Appointment from a message.** Built in turn 2.
+    - The person copies a message on their phone and presses "Paste the message". The text appears in the form, and they check that it is the right one.
+    - The clipboard is read only when the button is pressed. If the browser refuses, the person pastes into the field as usual.
+    - Nothing goes to the LLM until they press "Fill in from text", and then only the text in the field.
+    - The LLM returns a missing detail as empty and never guesses it. A missing end time is set by the app to 30 minutes after the start and marked as an assumption. Any other missing detail has to be filled in before saving.
+    - The app does not read SMS by itself. Browsers do not allow it, and the inbox also holds bank codes and other private messages.
+    - The app does not ask for the family's health fund. The person picks the message, so there is nothing to filter, and it is personal information the app does not need.
 
 ## Risks to handle in turn 1
 
@@ -105,5 +112,6 @@ This differs from the approved brief in four places:
 
 - Sign-in with Google, for members who have an account.
 - Installing the app from the browser (PWA). Considered in turn 3 only if time allows.
+- Sharing a message straight from the phone's messages to the app. Works on Android only, after installing the app from the browser. Considered in turn 3 with the PWA.
 - Android and iPhone stores, and notifications while the app is closed. After the course.
 - Weekly digest, LLM-phrased notifications, conflict suggestions and schedule questions. Optional in the brief.
