@@ -15,3 +15,4 @@ One entry per turn, written while the work happens.
 - The owner asked for Hebrew and English instead of one language. Stored notification sentences would freeze the sender's language, so notifications now store a type and data.
 - A second reading of the lecturer's approval showed a gap. He asked to notify "the other family members" of a move or cancellation, and the framing said only "the family members affected". The framing was corrected.
 - Work started later than planned. The repository was opened on 31 December, although the framing and draft specification date from 24 December.
+- The owner reviewed the sketches and asked to enter a clinic by name instead of a street. The planned list of walkable places became a list of all saved places.

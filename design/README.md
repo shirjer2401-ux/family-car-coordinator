@@ -13,6 +13,7 @@ The first question in this family is always "is the car free?", so the home page
 | Sign in, create or join a household | everyone | 1 |
 | Appointments (home) | everyone | 1 |
 | Add or move an appointment, with the conflict warning | everyone | 1 |
+| Saved places in the appointment form | everyone | 2 |
 | Car day | everyone; only drivers can reserve | 1 |
 | Notifications, with "I'll take it" | everyone; only drivers can claim | 1 |
 | My rides | passenger | 1 |

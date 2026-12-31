@@ -58,6 +58,7 @@ input.ltr{direction:ltr;text-align:start}
 .slot.pend{background:#fff;border:2px dashed var(--wait)}
 .slot b{display:block}
 .unread{border-inline-start:5px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;border:1px solid #9fb1ae;border-radius:8px;background:var(--card);padding:0 12px;font-size:15px}.chips [aria-pressed=true]{border:2px solid var(--ink);font-weight:700}
 .or{text-align:center;color:var(--soft)}
 </style>
 </head>
@@ -97,8 +98,10 @@ input.ltr{direction:ltr;text-align:start}
 <figure><figcaption><b data-t="c3"></b><span data-t="c3n"></span></figcaption><div class="phone">
   <div class="bar"><h2 data-t="newAppt"></h2><button class="me" data-t="cancelForm"></button></div>
   <div class="body">
-    <label><span data-t="title"></span><input data-v="haircut"></label>
-    <label><span data-t="place"></span><input data-v="placeEx"></label>
+    <label><span data-t="title"></span><input data-v="blood"></label>
+    <label><span data-t="place"></span><input id="place" data-v="p1"></label>
+    <p class="muted" id="addr" data-t="a1"></p>
+    <div><p class="muted" data-t="saved"></p><div class="chips"><button data-t="p1" data-a="a1" aria-pressed="true"></button><button data-t="p2" data-a="a2" aria-pressed="false"></button><button data-t="p3" data-a="a3" aria-pressed="false"></button></div></div>
     <div class="two"><label><span data-t="start"></span><input class="ltr" value="15:30"></label><label><span data-t="end"></span><input class="ltr" value="16:30"></label></div>
     <label class="check"><input type="checkbox" checked><span data-t="needCar"></span></label>
     <div class="two"><label><span data-t="before"></span><input class="ltr" value="30"></label><label><span data-t="after"></span><input class="ltr" value="30"></label></div>
@@ -158,7 +161,7 @@ c1:"1. הצטרפות",c1n:"התפקיד נקבע לפי קוד ההזמנה",c2
 signup:"הצטרפות",other:"English",name:"שם",email:"אימייל",pass:"סיסמה",code:"קוד הזמנה",codeNote:"הקוד מגיע ממי שפתח את משק הבית.",join:"הצטרפות למשפחה",or:"או",create:"פתיחת משק בית חדש",
 dana:"דנה",yoav:"יואב",miriam:"מרים",danaYou:"דנה (הרכב אצלך)",appts:"תורים",car:"רכב",notifs:"התראות",
 freeNow:"הרכב פנוי",freeUntil:"עד",today:"היום",tomorrow:"מחר",dentist:"רופא שיניים",yoursCar:"התור שלך, עם הרכב",miriamAppt:"תור של מרים",noDriver:"עדיין אין נהג",yoavAppt:"תור של יואב",walk:"בלי רכב",add:"הוספת תור",
-newAppt:"תור חדש",cancelForm:"ביטול",title:"כותרת",haircut:"תספורת",place:"מקום",placeEx:"רחוב הדוגמה 12",start:"התחלה",end:"סיום",needCar:"צריך את הרכב",before:"דקות נסיעה לפני",after:"דקות נסיעה אחרי",conflict:"הרכב אצל יואב בשעות",conflictFix:"אפשר לבחור שעה אחרת, או לשמור בלי הרכב.",save:"שמירת התור",
+newAppt:"תור חדש",cancelForm:"ביטול",title:"כותרת",blood:"בדיקת דם",place:"מקום (שם או כתובת)",saved:"מקומות שמורים",p1:"מרפאת הדוגמה",p2:"מרכז רפואי לדוגמה",p3:"מספרת הדוגמה",a1:"רחוב הדוגמה 3",a2:"שדרות הדוגמה 40",a3:"רחוב הדוגמה 12",start:"התחלה",end:"סיום",needCar:"צריך את הרכב",before:"דקות נסיעה לפני",after:"דקות נסיעה אחרי",conflict:"הרכב אצל יואב בשעות",conflictFix:"אפשר לבחור שעה אחרת, או לשמור בלי הרכב.",save:"שמירת התור",
 carToday:"הרכב היום",miriamRide:"הסעה למרים",carNote:"בקשה בלי נהג לא תופסת את הרכב.",reserve:"הזמנת הרכב",
 askRide:"מרים צריכה הסעה",todayAt:"היום",placeEx2:"מרפאת הדוגמה, רחוב הדוגמה 3",take:"ההסעה עליי",taken:"ההסעה עליך. מרים ודנה קיבלו הודעה.",carTaken:"הרכב אצל דנה",moved:"התור של מרים זז",movedTo:"מחר",askAgain:"ההסעה מחכה שוב לנהג",cancelled:"התור של דנה התבטל",carFreed:"הרכב פנוי בשעות האלה.",
 eye:"רופא עיניים",yoavDrives:"הנהג שלך: יואב",move:"הזזה",cancelAppt:"ביטול התור",physio:"פיזיותרפיה",waiting:"מחכים לתשובה מהנהגים",moveNote:"אם התור זז, הנהגים מקבלים בקשה חדשה.",
@@ -168,7 +171,7 @@ c1:"1. Join",c1n:"The invite code sets the role",c2:"2. Appointments, the home p
 signup:"Join",other:"עברית",name:"Name",email:"Email",pass:"Password",code:"Invite code",codeNote:"Get the code from whoever set up the household.",join:"Join the family",or:"or",create:"Set up a new household",
 dana:"Dana",yoav:"Yoav",miriam:"Miriam",danaYou:"Dana (you have the car)",appts:"Appointments",car:"Car",notifs:"Notifications",
 freeNow:"The car is free",freeUntil:"until",today:"Today",tomorrow:"Tomorrow",dentist:"Dentist",yoursCar:"Yours, with the car",miriamAppt:"Miriam's appointment",noDriver:"No driver yet",yoavAppt:"Yoav's appointment",walk:"No car needed",add:"Add appointment",
-newAppt:"New appointment",cancelForm:"Cancel",title:"Title",haircut:"Haircut",place:"Place",placeEx:"12 Example Street",start:"Start",end:"End",needCar:"I need the car",before:"Travel minutes before",after:"Travel minutes after",conflict:"Yoav has the car",conflictFix:"Pick another time, or save without the car.",save:"Save appointment",
+newAppt:"New appointment",cancelForm:"Cancel",title:"Title",blood:"Blood test",place:"Place (name or address)",saved:"Saved places",p1:"Example Clinic",p2:"Example Medical Centre",p3:"Example Hair Salon",a1:"3 Example Street",a2:"40 Example Avenue",a3:"12 Example Street",start:"Start",end:"End",needCar:"I need the car",before:"Travel minutes before",after:"Travel minutes after",conflict:"Yoav has the car",conflictFix:"Pick another time, or save without the car.",save:"Save appointment",
 carToday:"The car today",miriamRide:"Ride for Miriam",carNote:"A request without a driver doesn't hold the car.",reserve:"Reserve the car",
 askRide:"Miriam needs a ride",todayAt:"Today",placeEx2:"Example Clinic, 3 Example Street",take:"I'll take it",taken:"You're driving. Miriam and Dana have been told.",carTaken:"Dana has the car",moved:"Miriam's appointment moved",movedTo:"Tomorrow",askAgain:"The ride needs a driver again",cancelled:"Dana's appointment was cancelled",carFreed:"The car is free at that time.",
 eye:"Eye doctor",yoavDrives:"Yoav is driving you",move:"Move",cancelAppt:"Cancel it",physio:"Physiotherapy",waiting:"Waiting for a driver to answer",moveNote:"If you move an appointment, the drivers are asked again.",
@@ -181,6 +184,7 @@ function show(l){
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>show(b.dataset.lang));
 document.querySelector('[data-t=other]').onclick=()=>show(document.documentElement.lang==="he"?"en":"he");
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("place").dataset.v=b.dataset.t;document.getElementById("addr").dataset.t=b.dataset.a;show(document.documentElement.lang)});
 document.getElementById("take").onclick=e=>{e.target.hidden=true;document.getElementById("taken").hidden=false};
 show(location.hash==="#en"?"en":"he");
 </script>

@@ -7,7 +7,7 @@ Status: **turn 1 specified, not built**. The project owner decided the open ques
 | Turn | Scope | Target | Status |
 |---|---|---|---|
 | 1 | Sign-in, household, two languages, manual appointments, car reservations, conflicts, atomic claim, move and cancel, notifications, first deployment | 6 January 2027 | specified |
-| 2 | Walkable places, distance check, free-text extraction | 11 January 2027 | not started |
+| 2 | Saved places, distance check, free-text extraction | 11 January 2027 | not started |
 | 3 | Race tests on the deployed app, edge cases, security review, interface polish, merge readiness | 17 January 2027 | not started |
 
 Submission is due on 18 January 2027. Each turn ends with an entry in `docs/SPIRAL.md`: what was specified, what the checks showed, and what changed in this file as a result.
@@ -19,18 +19,19 @@ The five checks in `FRAMING.md` come first. If time runs short, polish and optio
 - `households`: id, name, home_lat, home_lng
 - `profiles`: id, household_id, full_name, role (`driver`, `passenger`), language (`he`, `en`)
 - `household_invites`: id, household_id, role, code
-- `walkable_places`: id, household_id, name, address, lat, lng
+- `places`: id, household_id, name, address, lat, lng, walkable
 - `appointments`: id, household_id, owner_id, start_time, end_time, needs_car, status (`scheduled`, `cancelled`)
 - `appointment_details`: appointment_id, title, notes
 - `appointment_locations`: appointment_id, location, lat, lng
 - `car_reservations`: id, household_id, appointment_id (nullable), driver_id (null while pending), status (`pending`, `claimed`, `blocked`, `cancelled`), start_time, end_time
 - `notifications`: id, household_id, recipient_id, reservation_id (nullable), type, data, is_read, created_at
 
-This differs from the approved brief in three places:
+This differs from the approved brief in four places:
 
 - Title, notes and location moved out of `appointments`. Row Level Security filters rows and not columns, so fields with different readers need their own tables.
 - `notifications.message` became `type` and `data`. The text is produced when it is shown, so each recipient reads it in their own language.
 - `household_invites` and `profiles.language` are new.
+- `walkable_places` became `places` with a `walkable` field, so one list holds every place the family returns to, near or far.
 
 ## Rules the database enforces
 
@@ -55,6 +56,7 @@ This differs from the approved brief in three places:
 7. **Privacy inside the household.** Other members see the time, the owner and whether the car is needed. Only the owner sees the title and notes, since these can be medical. Drivers also see the location of a passenger's appointment that needs a ride.
 8. **Languages.** The interface is in Hebrew and English. A user switches on the sign-in page or in settings, and the choice is saved in the profile. Before sign-in the app follows the browser language and falls back to Hebrew. Hebrew runs right to left. What users type is shown as typed. A test fails when a text exists in only one language.
 9. **Screen size.** Pages are designed for a phone first. The sketches are in `design/`.
+10. **Places by name.** The place of an appointment is a name or an address, for example the name of a clinic. In turn 1 any text is accepted. In turn 2 the form suggests the household's saved places, and choosing one fills in its address, so the distance check does not depend on finding the clinic by name. A new place can be saved from the form. Everyone in the household sees the list, but not who went there or when. Real places are saved only in the app, never in this repository.
 
 ## Risks to handle in turn 2
 

@@ -19,7 +19,7 @@ Each item is done when its checks pass.
 
 ### 1. Appointments and the automatic car check
 - A signed-in user can add an appointment by form, or from free text that an LLM turns into validated JSON.
-- A location in the household's walkable places gives `needs_car = false`.
+- A location that the household saved as walkable gives `needs_car = false`.
 - Any other location up to 1.5 km from home makes the app ask whether the car is needed. After "No", the app offers to save the place as walkable.
 - A location more than 1.5 km from home gives `needs_car = true`.
 
