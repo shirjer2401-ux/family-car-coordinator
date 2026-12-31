@@ -40,3 +40,4 @@ One entry per turn, written while the work happens.
 - The owner asked how a ride request appears and how the other driver learns that it was taken. The sketches showed only the notifications page, so the strip, the unread number and both drivers' views were added.
 - Following a claim from start to end showed that a driver could not give a ride back. That was added to turn 1, with the passenger's view of each change.
 - The passenger's page listed times without days. The sketch now groups them by day.
+- The owner could not find the request for a moved appointment. Its notification had no "I'll take it" button in the sketch, so every notification of a pending ride now has one.
