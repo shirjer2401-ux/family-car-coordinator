@@ -82,6 +82,7 @@ The owner's wish: waiting looks like a car on its way. A small yellow car drives
 - Layout uses logical CSS properties (`inline-start`, not `left`), so Hebrew and English share one stylesheet.
 - Times stay left to right in both languages.
 - Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת". The app does not know anyone's gender, so sentences about a named person must be neutral too: "בקשת הסעה: מרים" and not "מרים צריכה הסעה". Some sketches still break this rule, and the translation files must not.
+- Who is driving is written "ההסעה על דנה", and "ההסעה עליך" for the driver. It matches the button "ההסעה עליי".
 - Font: Heebo, with system fonts as a fallback.
 - Another member's appointment shows the owner and time only, never the title.
 - "Who is it for?" appears only for the person who created the household.
