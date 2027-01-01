@@ -49,3 +49,4 @@ One entry per turn, written while the work happens.
 - The owner tried dictating with the phone's keyboard in Hebrew. It works, but the owner still wants a record button in the app. It moved from the ideas to turn 2, with a test of Hebrew recordings before it is built.
 - The owner asked why the loading page had a save button. Two examples shared one sketch, so the saving car moved to the form where it belongs.
 - The owner asked to choose times on a wheel, like an alarm clock. The sketch now also checks the conflict against the chosen hours.
+- The owner noticed that the notifications page had no sketch for a computer. It was only described in words, so it was drawn.

@@ -47,7 +47,8 @@ It is one app that rearranges itself. From 1000 px wide:
 - Navigation moves from the bottom to the side, and settings open from its foot.
 - Appointments shows the car status and notifications beside the list.
 - Car shows a whole week, starting on Sunday, instead of one day.
-- Forms keep their phone width and sit in the centre. Notifications stays a single list.
+- Forms keep their phone width and sit in the centre.
+- Notifications stays a single list in the centre, with each button beside its text.
 
 ## Colours
 
@@ -78,7 +79,7 @@ The owner's wish: waiting looks like a car on its way. A small yellow car drives
 - On the appointments page only the list scrolls. The car's status, "Add appointment" and the navigation stay in place, and the current day's heading stays at the top of the list.
 - Long forms show only what is almost always needed. In the appointment form, recent places open from the place field, and the car's travel and return times sit behind one summary line with "Change".
 - Windows open in the centre of the screen, on a phone and on a computer. They close with a button, Escape or a press outside.
-- Phone first, 360 px wide and up, with two pages widened for a computer. Touch targets are at least 44 px high.
+- Phone first, 360 px wide and up, with three pages widened for a computer. Touch targets are at least 44 px high.
 - Layout uses logical CSS properties (`inline-start`, not `left`), so Hebrew and English share one stylesheet.
 - Times stay left to right in both languages.
 - Hebrew wording avoids gendered forms: "ההסעה עליי" and not "אני לוקח/ת". The app does not know anyone's gender, so sentences about a named person must be neutral too: "בקשת הסעה: מרים" and not "מרים צריכה הסעה". Some sketches still break this rule, and the translation files must not.
