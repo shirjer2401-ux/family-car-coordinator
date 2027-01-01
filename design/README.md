@@ -12,7 +12,7 @@ The first question in this family is always "is the car free?", so the home page
 |---|---|---|
 | Sign in with a phone number | everyone | 1 |
 | Join from an invitation link | everyone | 1 |
-| Set up a household and invite the family | the person who creates it | 1 |
+| Set up a household and add family members | the person who creates it | 1 |
 | Home page before the first appointment | everyone | 1 |
 | Appointments (home) | everyone | 1 |
 | Add or move an appointment, with the conflict warning | everyone | 1 |
@@ -35,7 +35,7 @@ Navigation: Appointments, Car, Notifications. Settings, with the language, opens
 | Sketch | Who | What they do |
 |---|---|---|
 | 3. Set up a household | only the person who creates it | names the household, gives their own name and role |
-| 4. Invite the family | only the person who created it | adds each person with a name and a role, and sends them a link |
+| 4. Add family members | only the person who created it | adds each person with a name and a role, and sends them a link |
 | 2. Join from a link | each invited person | confirms the name, enters a phone number and chooses a password |
 
 An invited person never chooses their own role. The text above each sketch is a note for us and is not part of the app.
