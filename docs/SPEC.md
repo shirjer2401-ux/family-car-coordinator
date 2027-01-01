@@ -103,6 +103,9 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - Nothing goes to the LLM until they press "Fill in from text", and then only the text in the field.
     - "Correct the details" opens the normal appointment form, already filled in. The field also accepts text that the person types, not only a pasted message.
     - The LLM returns a missing detail as empty and never guesses it. A missing end time is set by the app to 30 minutes after the start and marked as an assumption. Any other missing detail has to be filled in before saving.
+    - A line under the field says that the text can also be dictated, with the microphone of the phone's keyboard. The app itself does not record. Dictation follows the phone's own settings and privacy terms.
+    - **Relative dates.** The LLM returns words such as "tomorrow" or "Tuesday" as a relative date, and the app's own code works out the date in Israel time. A weekday means the next one to come. The result is marked as counted from today, because a copied message may be from an earlier day. If the weekday is today, or the date has already passed, the app asks.
+    - **Unclear hours.** When the text does not say whether an hour such as "eight" is morning or evening, the app asks and never chooses. The appointment cannot be saved until it is answered. An hour written as 17:30, or with words such as "in the evening", is not a question.
     - The app does not read SMS by itself. Browsers do not allow it, and the inbox also holds bank codes and other private messages.
     - The app does not ask for the family's health fund. The person picks the message, so there is nothing to filter, and it is personal information the app does not need.
 16. **Entering an appointment for someone else.** Built in turn 1, because it changes the tables and policies.
@@ -181,6 +184,7 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
 
 - A reminder to the drivers when a ride still has no driver the day before. Needs a scheduled job.
 - "Send on WhatsApp" for a passenger with a pending ride. It opens WhatsApp with a ready message and a link to the app, and the person chooses whom to send it to. It uses no paid service and the app sends nothing by itself. It helps while the app has no notifications when closed.
+- A "Record" button in the message page, which turns speech into text. Groq offers speech-to-text, and its free limits and its Hebrew have to be checked first. Only if dictating with the phone's keyboard turns out to be hard to find.
 - Sign-in with Google, for members who have an account.
 - Installing the app from the browser (PWA). Considered in turn 3 only if time allows.
 - Sharing a message straight from the phone's messages to the app. Works on Android only, after installing the app from the browser. Considered in turn 3 with the PWA.

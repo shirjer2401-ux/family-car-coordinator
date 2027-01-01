@@ -44,3 +44,4 @@ One entry per turn, written while the work happens.
 - The owner asked what "Invite the family" on the first home page meant. The button and its page are now called "Add family members".
 - The owner noticed that the appointments page gets long. The sketch put "Add appointment" after the last one, so the button now stays in place and ended appointments leave the list. The owner also wants a row of days that jumps to a date. It is planned for turn 3, because turn 1 is already full.
 - The owner asked to choose a day on the car page. The phone sketch showed only today, so there was no way to check the car before booking another day. This is in turn 1.
+- The owner asked to speak an appointment instead of typing it. The phone's keyboard already does this, so the page only points to it. Spoken text says "tomorrow" and "at eight", so the specification now says how dates are worked out and when the app asks.
