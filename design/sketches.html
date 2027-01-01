@@ -57,6 +57,9 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
 .places{background:var(--card);border:1px solid #9fb1ae;border-radius:8px;overflow-y:auto}.places button{display:block;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:6px 12px}.places button[hidden]{display:none}.places button b,.places button span{display:block;line-height:1.35}.places p{padding:12px}
 .phone{position:relative}.shade{position:absolute;inset:0;background:#14323b99;display:flex;align-items:center;padding:16px}.shade[hidden]{display:none}.sheet{background:var(--paper);width:100%;height:78%;border-radius:16px;padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px}.sheet .head h3{font-size:20px}.sheet .places{max-height:none;flex:1;min-height:0}
 .sheet.auto{height:auto}.menu{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.menu button{display:block;width:100%;min-height:60px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:8px 14px}.menu button:last-child{border-bottom:0}.menu b,.menu span{display:block}.card.row{align-items:center}
+.phone.fixed{height:760px}.list{flex:1;min-height:0;overflow-y:auto;position:relative;padding:0 18px 18px}.list section{display:grid;gap:14px;padding-bottom:14px}.list section:last-child{min-height:100%;align-content:start}.list .day{position:sticky;top:0;z-index:1;margin:0;padding:8px 0;background:var(--paper)}
+.foot{padding:12px 18px;border-top:1px solid var(--line)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days button{min-height:58px;padding:4px 0;border:1px solid transparent;border-radius:10px;background:none;display:grid;justify-items:center;align-content:center;line-height:1.25;font-size:14px}.days button:not(:disabled){background:var(--card);border-color:var(--line)}.days button:disabled{color:var(--soft);cursor:default}.days b{font-size:16px}.days i{width:6px;height:6px;border-radius:50%;margin-top:2px}.days button:not(:disabled) i{background:var(--ink)}
 .stack[hidden]{display:none}
 .sum{align-items:center;margin-top:-10px}
 .btn.danger{background:var(--wait);border-color:var(--wait);color:#fff}
@@ -178,19 +181,26 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
   </div>
   <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
 
-<figure><figcaption><b data-t="c2"></b><span data-t="c2n"></span></figcaption><div class="phone">
+<figure><figcaption><b data-t="c2"></b><span data-t="c2n"></span></figcaption><div class="phone fixed">
   <div class="bar"><h2 data-t="appts"></h2><button class="me" data-t="dana"></button></div>
-  <div class="body">
+  <div class="body" style="flex:none;padding-bottom:10px">
     <div class="plate free"><i></i><div><b data-t="freeNow"></b><span data-t="freeUntil"></span> <span class="time">14:30</span></div></div>
-    <p class="day" data-t="today"></p>
-    <div class="card"><div class="row"><h3 data-t="dentist"></h3><span class="time">15:00–16:00</span></div><p class="muted" data-t="yoursCar"></p></div>
-    <div class="card"><div class="row"><h3 data-t="miriamAppt"></h3><span class="time">17:30–18:15</span></div><p class="wait" data-t="noDriver"></p></div>
-    <p class="day" data-t="tomorrow"></p>
-    <div class="card"><div class="row"><h3 data-t="yoavAppt"></h3><span class="time">09:00–10:00</span></div><p class="muted" data-t="walk"></p></div>
-    <p class="day" data-t="laterDay"></p>
-    <div class="card"><div class="row"><h3 data-t="haircut2"></h3><span class="time">10:00–11:00</span></div><p class="muted" data-t="walk"></p></div>
-    <button class="btn main" data-t="add"></button>
+    <div class="days"><button data-day="day1"><span data-t="w1"></span><b>11</b><i></i></button><button data-day="day2"><span data-t="w2"></span><b>12</b><i></i></button><button disabled><span data-t="w3"></span><b>13</b><i></i></button><button data-day="day4"><span data-t="w4"></span><b>14</b><i></i></button><button disabled><span data-t="w5"></span><b>15</b><i></i></button><button disabled><span data-t="w6"></span><b>16</b><i></i></button><button disabled><span data-t="w0"></span><b>17</b><i></i></button></div>
   </div>
+  <div class="list" id="homeList" tabindex="0">
+    <section id="day1"><p class="day" data-t="today"></p>
+      <div class="card"><div class="row"><h3 data-t="dentist"></h3><span class="time">15:00–16:00</span></div><p class="muted" data-t="yoursCar"></p></div>
+      <div class="card"><div class="row"><h3 data-t="miriamAppt"></h3><span class="time">17:30–18:15</span></div><p class="wait" data-t="noDriver"></p></div>
+    </section>
+    <section id="day2"><p class="day" data-t="tomorrow"></p>
+      <div class="card"><div class="row"><h3 data-t="yoavAppt"></h3><span class="time">09:00–10:00</span></div><p class="muted" data-t="walk"></p></div>
+      <div class="card"><div class="row"><h3 data-t="miriamAppt"></h3><span class="time">11:00–12:00</span></div><p class="wait" data-t="noDriver"></p></div>
+    </section>
+    <section id="day4"><p class="day" data-t="laterDay"></p>
+      <div class="card"><div class="row"><h3 data-t="haircut2"></h3><span class="time">10:00–11:00</span></div><p class="muted" data-t="walk"></p></div>
+    </section>
+  </div>
+  <div class="foot"><button class="btn main" data-t="add"></button></div>
   <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
 
 <figure><figcaption><b data-t="x1"></b><span data-t="x1n"></span></figcaption><div class="phone">
@@ -206,8 +216,8 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
     <p class="day" data-t="today"></p>
     <div class="card"><div class="row"><h3 data-t="dentist"></h3><span class="time">15:00–16:00</span></div><p class="muted" data-t="yoursCar"></p></div>
     <div class="card"><div class="row"><h3 data-t="miriamAppt"></h3><span class="time">17:30–18:15</span></div><p class="wait" data-t="noDriver"></p></div>
-    <button class="btn main" data-t="add"></button>
   </div>
+  <div class="foot"><button class="btn main" data-t="add"></button></div>
   <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
 
 <figure><figcaption><b data-t="c3"></b><span data-t="c3n"></span></figcaption><div class="phone">
@@ -285,8 +295,8 @@ fieldset{border:0;padding:0}legend{font-size:14.5px;font-weight:600;padding:0}
     <p class="day" data-t="tomorrow"></p>
     <div class="card"><div class="row"><h3 data-t="physio"></h3><span class="time">11:00–12:00</span></div><p class="wait" data-t="waiting"></p><div class="two" style="margin-top:12px"><button class="btn" data-t="move"></button><button class="btn" data-t="cancelAppt"></button></div></div>
     <p class="muted" data-t="moveNote"></p>
-    <button class="btn main" data-t="add"></button>
   </div>
+  <div class="foot"><button class="btn main" data-t="add"></button></div>
   <div class="nav"><span class="on" data-t="appts"></span><span data-t="car"></span><span data-t="notifs"></span></div></div></figure>
 
 <figure><figcaption><b data-t="c7"></b><span data-t="c7n"></span></figcaption><div class="phone">
@@ -437,7 +447,7 @@ x1:"7. הרכב אצלך: הארכה והחזרה",x1n:"נהגת. הכפתורי
 h1:"3. פתיחת משק בית",h1n:"רק מי שפותח את משק הבית, אחרי טלפון וסיסמה",h2:"4. הוספת בני משפחה",h2n:"רק מי שפתח את משק הבית, עבור כל המשפחה",h3:"5. מסך הבית בפעם הראשונה",h3n:"לפני שנוסף תור",newHouse:"משק בית חדש",houseName:"שם משק הבית",houseEx:"המשפחה לדוגמה",yourName:"השם שלך",youDriveQ:"נוהגים ברכב המשפחתי?",roleD:"כן, אפשר לבקש ממני הסעות",roleP:"לא, אצטרך הסעות",openHouse:"פתיחת משק הבית",inviteT:"הוספת בני משפחה",later:"אחר כך",joined:"במשפחה",notYet:"ההזמנה ממתינה",tagD:"עם נהיגה",tagP:"בלי נהיגה, עם בקשות הסעה",share:"קישור חדש",revoke:"ביטול ההזמנה",another:"הזמנה נוספת",roleQ:"תפקיד",makeLink:"יצירת קישור",linkNote:"כל קישור מתאים לאדם אחד ותקף ל-7 ימים.",freeDay:"כל היום",noAppts:"עוד אין תורים",noApptsNote:"התורים של כל המשפחה יופיעו כאן.",
 deskHead:"במחשב",d1:"19. תורים, במחשב",d1n:"נהגת. הרכב וההתראות ליד התורים",d2:"20. הרכב השבוע, במחשב",d2n:"הזמנות מלאות, ובקו מקווקו בקשות בלי נהג",appName:"תורים ורכב משפחתי",takenD:"ההסעה עליך. מרים ויואב קיבלו הודעה.",carYoav:"הרכב אצל יואב",carWeek:"הרכב השבוע",prev:"השבוע הקודם",next:"השבוע הבא",sun:"ראשון",monToday:"שני, היום",tue:"שלישי",wed:"רביעי",thu:"חמישי",fri:"שישי",sat:"שבת",danaMiriam:"דנה מסיעה את מרים",weekNote:"השעות כוללות את זמן הנסיעה.",
 top:"סקיצות: תורים ורכב משפחתי",topNote:"האנשים והתורים מומצאים. הטקסט שמעל כל מסך הוא הערה, ולא חלק מהאפליקציה.",
-s1:"1. כניסה",s1n:"למי שכבר רשום",s2:"2. הצטרפות מקישור",s2n:"ממלאים: מי שהוזמנו, כל אחד לעצמו",c2:"6. התורים, מסך הבית",c2n:"נהגת. תורים של אחרים מוצגים בלי כותרת",c3:"8. תור חדש",c3n:"ללחוץ על ״מקום״, על ״שינוי״ או על השמירה כדי לראות עוד",c4:"9. הרכב היום",c4n:"נוסעים לא רואים את כפתור ההזמנה",c5:"10. התראות",c5n:"נהג. אפשר ללחוץ על הכפתור",c6:"11. התורים של נוסעת",c6n:"מצב ההסעה, הזזה וביטול",c7:"12. תור מטקסט חופשי",c7n:"ללחוץ על הדבקה, ואז על מילוי הפרטים. סבב 2",
+s1:"1. כניסה",s1n:"למי שכבר רשום",s2:"2. הצטרפות מקישור",s2n:"ממלאים: מי שהוזמנו, כל אחד לעצמו",c2:"6. התורים, מסך הבית",c2n:"אפשר לגלול את הרשימה. שורת הימים בסבב 3",w0:"א׳",w1:"ב׳",w2:"ג׳",w3:"ד׳",w4:"ה׳",w5:"ו׳",w6:"ש׳",c3:"8. תור חדש",c3n:"ללחוץ על ״מקום״, על ״שינוי״ או על השמירה כדי לראות עוד",c4:"9. הרכב היום",c4n:"נוסעים לא רואים את כפתור ההזמנה",c5:"10. התראות",c5n:"נהג. אפשר ללחוץ על הכפתור",c6:"11. התורים של נוסעת",c6n:"מצב ההסעה, הזזה וביטול",c7:"12. תור מטקסט חופשי",c7n:"ללחוץ על הדבקה, ואז על מילוי הפרטים. סבב 2",
 signin:"כניסה",other:"English",user:"מספר טלפון",remember:"לזכור אותי במכשיר הזה",pass:"סיסמה",enter:"כניסה",forgot:"שכחתי סיסמה",forgotNote:"הבקשה תישלח למי שפתח את משק הבית.",resetAsk:"בקשה לסיסמה חדשה: מרים",resetNote:"כדאי לוודא בטלפון שהבקשה אמיתית.",resetMake:"יצירת סיסמה זמנית",resetCode:"למסור למרים, בתוקף לשעה:",firstTime:"פעם ראשונה כאן?",haveCode:"יש לי קוד הזמנה",invited:"דנה הזמינה אותך",invitedNote:"אפשר יהיה לנהל כאן את התורים שלך ולבקש הסעות.",userNote:"המספר משמש רק לכניסה. לא נשלח SMS.",pickPass:"בחירת סיסמה",passNote:"לפחות 8 תווים",name:"שם",nameNote:"כך המשפחה תראה אותך. אפשר לשנות.",join:"הצטרפות למשפחה",create:"פתיחת משק בית חדש",
 dana:"דנה",yoav:"יואב",miriam:"מרים",danaYou:"דנה (הרכב אצלך)",appts:"תורים",car:"רכב",notifs:"התראות",
 freeNow:"הרכב פנוי",freeUntil:"עד",today:"היום",tomorrow:"מחר",dentist:"רופא שיניים",yoursCar:"התור שלך, עם הרכב",miriamAppt:"תור של מרים",noDriver:"עדיין אין נהג",yoavAppt:"תור של יואב",walk:"בלי רכב",add:"הוספת תור",
@@ -451,7 +461,7 @@ x1:"7. You have the car: extend or return",x1n:"A driver. The buttons work. Turn
 h1:"3. Set up a household",h1n:"Only the person who creates it, after phone and password",h2:"4. Add family members",h2n:"Only the person who created it, for the whole family",h3:"5. The home page, first time",h3n:"Before any appointment is added",newHouse:"New household",houseName:"Household name",houseEx:"The Example family",yourName:"Your name",youDriveQ:"Can you drive the car?",roleD:"Yes, I can give rides",roleP:"No, I'll need rides",openHouse:"Set up household",inviteT:"Add family members",later:"Later",joined:"Joined",notYet:"Invitation waiting",tagD:"Driver",tagP:"Passenger, doesn't drive",share:"New link",revoke:"Cancel it",another:"Invite someone else",roleQ:"Role",makeLink:"Create a link",linkNote:"Each link is for one person and lasts 7 days.",freeDay:"all day",noAppts:"No appointments yet",noApptsNote:"The whole family's appointments will show here.",
 deskHead:"On a computer",d1:"19. Appointments, on a computer",d1n:"A driver. The car and notifications sit beside the appointments",d2:"20. The car this week, on a computer",d2n:"Solid blocks are reservations, dashed ones are requests without a driver",appName:"Family appointments and car",takenD:"You're driving. Miriam and Yoav have been told.",carYoav:"Yoav has the car",carWeek:"The car this week",prev:"Previous week",next:"Next week",sun:"Sunday",monToday:"Monday, today",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",danaMiriam:"Dana drives Miriam",weekNote:"Times include travel.",
 top:"Sketches: family appointments and car",topNote:"People and appointments are invented. The text above each page is a note, not part of the app.",
-s1:"1. Sign in",s1n:"For people who already joined",s2:"2. Join from a link",s2n:"Filled in by each invited person",c2:"6. Appointments, the home page",c2n:"A driver. Other people's appointments have no title",c3:"8. New appointment",c3n:"Press the place, Change or Save to see more",c4:"9. The car today",c4n:"Passengers don't see the reserve button",c5:"10. Notifications",c5n:"A driver. The button works",c6:"11. A passenger's appointments",c6n:"Ride status, moving and cancelling",c7:"12. Appointment from text",c7n:"Press paste, then fill in. Turn 2",
+s1:"1. Sign in",s1n:"For people who already joined",s2:"2. Join from a link",s2n:"Filled in by each invited person",c2:"6. Appointments, the home page",c2n:"The list scrolls. The row of days is turn 3",w0:"Sun",w1:"Mon",w2:"Tue",w3:"Wed",w4:"Thu",w5:"Fri",w6:"Sat",c3:"8. New appointment",c3n:"Press the place, Change or Save to see more",c4:"9. The car today",c4n:"Passengers don't see the reserve button",c5:"10. Notifications",c5n:"A driver. The button works",c6:"11. A passenger's appointments",c6n:"Ride status, moving and cancelling",c7:"12. Appointment from text",c7n:"Press paste, then fill in. Turn 2",
 signin:"Sign in",other:"עברית",user:"Phone number",remember:"Remember me on this device",pass:"Password",enter:"Sign in",forgot:"I forgot my password",forgotNote:"The request goes to whoever set up the household.",resetAsk:"New password request: Miriam",resetNote:"Call to check that the request is real.",resetMake:"Create a temporary password",resetCode:"Give this to Miriam, valid for 1 hour:",firstTime:"First time here?",haveCode:"I have an invite code",invited:"Dana invited you",invitedNote:"You can keep your appointments here and ask for rides.",userNote:"The number is only for signing in. We don't send an SMS.",pickPass:"Choose a password",passNote:"At least 8 characters",name:"Name",nameNote:"Your family will see this name. You can change it.",join:"Join the family",create:"Set up a new household",
 dana:"Dana",yoav:"Yoav",miriam:"Miriam",danaYou:"Dana (you have the car)",appts:"Appointments",car:"Car",notifs:"Notifications",
 freeNow:"The car is free",freeUntil:"until",today:"Today",tomorrow:"Tomorrow",dentist:"Dentist",yoursCar:"Yours, with the car",miriamAppt:"Miriam's appointment",noDriver:"No driver yet",yoavAppt:"Yoav's appointment",walk:"No car needed",add:"Add appointment",
@@ -518,6 +528,7 @@ function ride(driver,dropped){demo.forEach(g=>{const me=g.dataset.me,set=(c,on)=
   set(".banner",true);set(".mineT",mine);set(".otherT",!!driver&&!mine);set(".cant",mine);set(".cantS",false);set(".dropT",free&&dropped===me);set(".ask",free&&dropped!==me);set(".dropN",!!dropped);
   if(dropped)g.querySelector(".dropWho").dataset.t=dropped;set(".badge",free?dropped!==me:!mine)});show(document.documentElement.lang)}
 demo.forEach(g=>{const me=g.dataset.me,on=(c,f)=>{const x=g.querySelector(c);if(x)x.onclick=f};on(".claim",()=>ride(me));on(".later",()=>g.querySelector(".banner").hidden=true);on(".cant",()=>g.querySelector(".cantS").hidden=false);on(".cantNo",()=>g.querySelector(".cantS").hidden=true);on(".cantY",()=>ride(null,me))});
+document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>$("homeList").scrollTo({top:$(b.dataset.day).offsetTop}));
 show(location.hash==="#en"?"en":"he");
 </script>
 </body>

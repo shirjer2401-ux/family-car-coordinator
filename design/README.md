@@ -14,7 +14,7 @@ The first question in this family is always "is the car free?", so the home page
 | Join from an invitation link | everyone | 1 |
 | Set up a household and add family members | the person who creates it | 1 |
 | Home page before the first appointment | everyone | 1 |
-| Appointments (home) | everyone | 1 |
+| Appointments (home) | everyone | 1, the row of days in 3 |
 | Add or move an appointment, with the conflict warning | everyone | 1 |
 | Saved places in the appointment form | everyone | 2 |
 | Settings | everyone; only the household's creator can invite | 1 |
@@ -75,6 +75,7 @@ The owner's wish: waiting looks like a car on its way. A small yellow car drives
 
 ## Rules
 
+- On the appointments page only the list scrolls. The car's status, "Add appointment" and the navigation stay in place, and the current day's heading stays at the top of the list.
 - Long forms show only what is almost always needed. In the appointment form, recent places open from the place field, and the car's travel and return times sit behind one summary line with "Change".
 - Windows open in the centre of the screen, on a phone and on a computer. They close with a button, Escape or a press outside.
 - Phone first, 360 px wide and up, with two pages widened for a computer. Touch targets are at least 44 px high.

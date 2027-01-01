@@ -150,6 +150,11 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - The driver who gave it up can claim it again from the notifications.
 25. **What the passenger sees.** When a driver claims the ride, the passenger gets a strip and a notification with the driver's name, and "waiting for a driver" on the appointment changes to the driver's name. While nobody has claimed it, the appointment keeps saying that it waits for a driver. The app never shows a ride as covered before the database has confirmed it.
 26. **Dates.** Built in turn 1. Appointments are grouped by day, the nearest first. The heading is "Today", "Tomorrow", or the weekday with the date, such as "Thursday, 14 January". The year is added when it is not the current one. Notifications, ride requests and the car page follow the same rule. Days are counted in Israel time, and "Today" changes at midnight also while the app is open.
+27. **The list of appointments.** Built in turn 1, except the row of days.
+    - Only the list scrolls. The car's status stays above it, and "Add appointment" and the navigation stay at the bottom of the screen.
+    - The heading of a day stays at the top of the list while its appointments scroll.
+    - An appointment leaves the list when its end time passes, also while the app is open. One that is running stays. It is not deleted from the database, and the app has no page for past appointments.
+    - **Row of days, built in turn 3.** Under the car's status, seven days starting today. A day with an appointment has a dot, and pressing it scrolls the list to that day. A day without one cannot be pressed. Screen readers get the full date and whether there are appointments. Later appointments are found by scrolling.
 
 ## Risks to handle in turn 1
 

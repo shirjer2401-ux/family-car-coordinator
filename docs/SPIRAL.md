@@ -42,3 +42,4 @@ One entry per turn, written while the work happens.
 - The passenger's page listed times without days. The sketch now groups them by day.
 - The owner could not find the request for a moved appointment. Its notification had no "I'll take it" button in the sketch, so every notification of a pending ride now has one.
 - The owner asked what "Invite the family" on the first home page meant. The button and its page are now called "Add family members".
+- The owner noticed that the appointments page gets long. The sketch put "Add appointment" after the last one, so the button now stays in place and ended appointments leave the list. The owner also wants a row of days that jumps to a date. It is planned for turn 3, because turn 1 is already full.
