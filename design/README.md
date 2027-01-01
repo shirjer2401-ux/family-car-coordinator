@@ -22,7 +22,7 @@ The first question in this family is always "is the car free?", so the home page
 | A ride request as a strip, for both drivers, and giving it up | drivers | 1 |
 | The same ride, as the passenger sees it | passenger | 1 |
 | Loading and saving, with the driving car | everyone | 1 |
-| Car day | everyone; only drivers can reserve | 1 |
+| Car, one day at a time, with a choice of day | everyone; only drivers can reserve | 1 |
 | Notifications, with "I'll take it" | everyone; only drivers can claim | 1 |
 | My rides | passenger | 1 |
 | The car is with you: extend or return | drivers | 3 |

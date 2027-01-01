@@ -155,6 +155,13 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - The heading of a day stays at the top of the list while its appointments scroll.
     - An appointment leaves the list when its end time passes, also while the app is open. One that is running stays. It is not deleted from the database, and the app has no page for past appointments.
     - **Row of days, built in turn 3.** Under the car's status, seven days starting today. A day with an appointment has a dot, and pressing it scrolls the list to that day. A day without one cannot be pressed. Screen readers get the full date and whether there are appointments. Later appointments are found by scrolling.
+28. **Choosing a day on the car page.** Built in turn 1.
+    - The page opens on today. A row at the top shows seven days starting today, with a dot on a day that has a reservation or a pending ride. Pressing a day shows its schedule.
+    - "Other date" opens the phone's own date picker, for any other day.
+    - The heading above the schedule names the day, as in decision 26. A day without reservations says that the car is free all day.
+    - "Reserve the car" opens with the chosen day filled in. A past day can be viewed but not reserved.
+    - Drivers and passengers can both look at any day. On a computer the page shows a whole week, and the arrows move between weeks.
+    - The row of days on the appointments page, in turn 3, uses the same component.
 
 ## Risks to handle in turn 1
 
