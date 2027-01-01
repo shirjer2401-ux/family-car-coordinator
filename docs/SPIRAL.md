@@ -47,3 +47,5 @@ One entry per turn, written while the work happens.
 - The owner asked to speak an appointment instead of typing it. The phone's keyboard already does this, so the page only points to it. Spoken text says "tomorrow" and "at eight", so the specification now says how dates are worked out and when the app asks.
 - The owner changed the Hebrew wording for who is driving, so that it uses the same words as the button that claims a ride.
 - The owner tried dictating with the phone's keyboard in Hebrew. It works, but the owner still wants a record button in the app. It moved from the ideas to turn 2, with a test of Hebrew recordings before it is built.
+- The owner asked why the loading page had a save button. Two examples shared one sketch, so the saving car moved to the form where it belongs.
+- The owner asked to choose times on a wheel, like an alarm clock. The sketch now also checks the conflict against the chosen hours.

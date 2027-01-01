@@ -168,6 +168,12 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - "Reserve the car" opens with the chosen day filled in. A past day can be viewed but not reserved.
     - Drivers and passengers can both look at any day. On a computer the page shows a whole week, and the arrows move between weeks.
     - The row of days on the appointments page, in turn 3, uses the same component.
+29. **Choosing a time.** Built in turn 1. Pressing a time field opens a window with two wheels, hours and minutes, like setting an alarm clock.
+    - It is drawn in the app and adds no library, because phones differ: the built-in picker is a wheel on some and a clock face on others.
+    - Hours are 00 to 23. Minutes go in steps of 5. A time with other minutes that came from a message is kept and appears on the wheel.
+    - Nothing changes until "OK". The arrow keys move the wheels on a computer.
+    - Changing the start moves the end, so the length stays the same. An end that is not after the start cannot be saved, and the form says why.
+    - "Pick another time" in the conflict window opens the wheel for the start.
 
 ## Risks to handle in turn 1
 
