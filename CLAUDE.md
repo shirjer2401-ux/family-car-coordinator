@@ -12,7 +12,7 @@ No application code yet. Turn 1 is specified in `docs/SPEC.md`, and the page ske
 
 - React, TypeScript and Vite, deployed on Netlify
 - Supabase for the database, sign-in and realtime
-- Groq for text extraction and OpenStreetMap Nominatim for addresses, both called only from the server (turn 2)
+- Groq for text extraction and speech-to-text, and OpenStreetMap Nominatim for addresses, all called only from the server (turn 2)
 - Free tiers only
 - Interface in Hebrew and English, phone first. No text is written directly in a component.
 

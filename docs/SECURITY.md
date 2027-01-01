@@ -20,6 +20,7 @@ Appointment titles, notes and places, which can be medical. Phone numbers and pa
 | Text from a user runs as code in the page | React escapes text, and raw HTML is never inserted | a title that contains a script is shown as text | 1 |
 | A pasted message gives the model instructions | the model has no tools, its output is checked against a schema, and the person confirms | messages with hidden instructions change nothing except the form's fields | 2 |
 | Someone uses our server functions to spend the free quota | sign-in is required, with a limit per user | calls without sign-in and calls above the limit are refused | 2 |
+| A recording is made, kept or sent without the person meaning to | the microphone opens only from the button and closes at the end, and the server stores nothing | cancelling sends no request, the microphone is off afterwards, and no table or log holds audio | 2 |
 | Passwords are guessed | at least 8 characters, a limit on attempts, and one answer for every failure | repeated failures are slowed down, and an unknown number gets the same answer | 3 |
 | A password reset is abused | approval, one use, 1 hour, 5 attempts, and a notification to the member | each limit is tested, and the old password works until the new one is set | 3 |
 | A removed member still has access | access ends at once, also in open sessions | a removed member's open session reads nothing | 3 |
@@ -35,6 +36,7 @@ Appointment titles, notes and places, which can be medical. Phone numbers and pa
 
 - The project owner manages the Supabase project and can read all data there. Passwords are stored as hashes and cannot be read.
 - A pasted message goes to Groq when the person presses "Fill in from text". The normal form never sends anything there.
+- A voice recording goes to Groq when the person finishes recording. Groq says it does not keep inference data by default, but may log it for up to 30 days to investigate errors or abuse. Turning that off in the account's data controls is part of the setup in turn 2.
 - Phone numbers are not verified.
 - An address being checked for distance goes to OpenStreetMap Nominatim, without the person's name or the appointment's title.
 

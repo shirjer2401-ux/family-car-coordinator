@@ -103,7 +103,10 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
     - Nothing goes to the LLM until they press "Fill in from text", and then only the text in the field.
     - "Correct the details" opens the normal appointment form, already filled in. The field also accepts text that the person types, not only a pasted message.
     - The LLM returns a missing detail as empty and never guesses it. A missing end time is set by the app to 30 minutes after the start and marked as an assumption. Any other missing detail has to be filled in before saving.
-    - A line under the field says that the text can also be dictated, with the microphone of the phone's keyboard. The app itself does not record. Dictation follows the phone's own settings and privacy terms.
+    - **Recording.** "Record the appointment" turns speech into text in the same field. The person checks the text, and then continues as with a pasted message.
+      - The microphone is used only after the button is pressed, and stops at "Finish recording", at "Cancel", or after 60 seconds. "Cancel" sends nothing.
+      - The recording goes through our server to Groq's speech-to-text, with the language of the interface. It is never written to our database or logs. The page says that it goes to an outside service.
+      - If the browser refuses the microphone, or the service fails or its limit is reached, the page says so and suggests typing, or the microphone of the phone's keyboard. Text already in the field is kept, and new text is added after it.
     - **Relative dates.** The LLM returns words such as "tomorrow" or "Tuesday" as a relative date, and the app's own code works out the date in Israel time. A weekday means the next one to come. The result is marked as counted from today, because a copied message may be from an earlier day. If the weekday is today, or the date has already passed, the app asks.
     - **Unclear hours.** When the text does not say whether an hour such as "eight" is morning or evening, the app asks and never chooses. The appointment cannot be saved until it is answered. An hour written as 17:30, or with words such as "in the evening", is not a question.
     - The app does not read SMS by itself. Browsers do not allow it, and the inbox also holds bank codes and other private messages.
@@ -178,13 +181,14 @@ Threats, protections and their tests are in `docs/SECURITY.md`.
 - Pasted text can be in Hebrew or English.
 - API keys stay on the server and never reach the browser.
 - An address may not be found. The app then asks the user whether the car is needed.
+- Speech-to-text in Hebrew is not proven. Groq calls its Whisper models multilingual and does not mention Hebrew. Before building the button, test a few recordings of invented appointments, with dates, hours and street names. If the text is not good enough, the button is dropped and the page points to the keyboard's microphone.
+- Groq's rate limits page, read on 1 January 2027, lists 10 requests a minute and 100 a day for speech-to-text. Check the real limits in the project's own account. They are shared by everyone who uses the app.
 - Nominatim limits request rates, so results are cached and there is no search on every keystroke.
 
 ## Ideas, not planned
 
 - A reminder to the drivers when a ride still has no driver the day before. Needs a scheduled job.
 - "Send on WhatsApp" for a passenger with a pending ride. It opens WhatsApp with a ready message and a link to the app, and the person chooses whom to send it to. It uses no paid service and the app sends nothing by itself. It helps while the app has no notifications when closed.
-- A "Record" button in the message page, which turns speech into text. Groq offers speech-to-text, and its free limits and its Hebrew have to be checked first. Only if dictating with the phone's keyboard turns out to be hard to find.
 - Sign-in with Google, for members who have an account.
 - Installing the app from the browser (PWA). Considered in turn 3 only if time allows.
 - Sharing a message straight from the phone's messages to the app. Works on Android only, after installing the app from the browser. Considered in turn 3 with the PWA.
